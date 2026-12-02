@@ -2,903 +2,712 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <title>Fronte/Retro Manuale</title>
 <style>
 :root{
---bg:#f2f2f7; --card:#ffffff; --text:#1c1c1e; --sub:#6e6e73; --sep:rgba(60,60,67,.14);
---fill:rgba(118,118,128,.12); --fill2:rgba(118,118,128,.20);
---blue:#007aff; --orange:#ff9500; --green:#34c759; --red:#ff3b30;
---pr:#d5d5db; --pr2:#c4c4cb; --tray:#a9a9b2; --wall:#e3e3e8; --paperStroke:#a1a1a6;
---radius:18px;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sub:#6e6e73;--sep:rgba(60,60,67,.14);
+--fill:rgba(118,118,128,.12);--fill2:rgba(118,118,128,.22);
+--blue:#007aff;--orange:#ff9500;--green:#34c759;--red:#ff3b30;--purple:#af52de;
+--stage1:#eef3fb;--stage2:#dfe6f1;--desk:#d9cbb6;--desk2:#cbb99f;
+--pfront1:#fafafc;--pfront2:#e6e6eb;--ptop:#efeff3;--pside:#d2d2d9;--pback:#c4c4cc;--tray:#b9b9c2;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
 -webkit-text-size-adjust:100%;
 }
-@media (prefers-color-scheme: dark){
-:root{
---bg:#000; --card:#1c1c1e; --text:#f5f5f7; --sub:#98989f; --sep:rgba(84,84,88,.5);
---fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.36);
---blue:#0a84ff; --orange:#ff9f0a; --green:#30d158; --red:#ff453a;
---pr:#3a3a3e; --pr2:#4a4a4f; --tray:#636368; --wall:#2c2c2e; --paperStroke:#8e8e93;
-}
-}
-*{box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{
+--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#98989f;--sep:rgba(84,84,88,.55);
+--fill:rgba(118,118,128,.24);--fill2:rgba(118,118,128,.38);
+--blue:#0a84ff;--orange:#ff9f0a;--green:#30d158;--red:#ff453a;--purple:#bf5af2;
+--stage1:#1d2330;--stage2:#141821;--desk:#4a4036;--desk2:#3b332b;
+--pfront1:#5a5a60;--pfront2:#46464c;--ptop:#525258;--pside:#3a3a3f;--pback:#303034;--tray:#6b6b72;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text)}
-body{padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(40px + env(safe-area-inset-bottom)) env(safe-area-inset-left);line-height:1.4}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
-header.top{padding:28px 4px 8px}
-header.top h1{font-size:32px;line-height:1.1;margin:0 0 6px;font-weight:700;letter-spacing:-.02em}
-header.top p{margin:0;color:var(--sub);font-size:15px}
-.badge-local{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent);padding:5px 10px;border-radius:99px;font-weight:600}
+body{min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
 
-/* progress */
-.progress{position:sticky;top:0;z-index:20;margin:14px -16px 6px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:.5px solid var(--sep)}
-.progress .segs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.seg{font-size:11px;color:var(--sub);text-align:center;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.seg i{display:block;height:5px;border-radius:3px;background:var(--fill2);margin-bottom:5px;transition:background .3s}
-.seg.done i{background:var(--green)} .seg.done{color:var(--text)}
-.seg.cur i{background:var(--blue)}
+/* barra superiore */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep);padding-top:env(safe-area-inset-top)}
+.top .wrap{padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.brand b{font-size:17px;letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.st{appearance:none;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.st i{display:block;height:4px;border-radius:2px;background:var(--fill2);overflow:hidden;position:relative}
+.st i::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.st.on i::after{transform:scaleX(1)}
+.st.done i::after{transform:scaleX(1);background:var(--green)}
+.st em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:var(--sub);margin-top:6px;transition:color .3s}
+.st.on em{color:var(--blue)} .st.done em{color:var(--text)}
 
-.section-title{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);margin:26px 16px 8px;font-weight:500}
-.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px}
-.card h2{font-size:20px;margin:0 0 4px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.card h2 .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;display:grid;place-items:center}
-.card h2 .num.orange{background:var(--orange)} .card h2 .num.purple{background:#af52de}
-.card .lead{color:var(--sub);font-size:15px;margin:0 0 14px}
+/* schermate */
+.screen{display:none;padding-top:20px}
+.screen.show{display:block}
+.screen.in-r{animation:inR .45s cubic-bezier(.2,.8,.2,1)}
+.screen.in-l{animation:inL .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.k1{color:var(--blue)} .k2{color:var(--purple)} .k3{color:var(--orange)} .k4{color:var(--green)}
+.lead{color:var(--sub);font-size:16px;margin:0 0 18px;line-height:1.4}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--sub);margin:0 0 10px;font-weight:600}
 
-/* drop zone */
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--fill2);border-radius:14px;padding:26px 14px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
-.drop.over{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,transparent)}
-.drop svg{width:40px;height:40px;color:var(--blue)}
-.drop b{font-size:17px}
-.drop span{color:var(--sub);font-size:14px}
+/* caricamento */
+.drop{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 16px;border-radius:20px;background:var(--card);border:2px dashed var(--fill2);text-align:center;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.drop:active{transform:scale(.99)}
+.drop.over{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--card))}
+.drop .ico{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--blue) 12%,transparent);display:grid;place-items:center;color:var(--blue)}
+.drop .ico svg{width:32px;height:32px}
+.drop b{font-size:18px} .drop span{color:var(--sub);font-size:14px}
 .drop input{display:none}
-.fileinfo{display:none;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--fill)}
-.fileinfo.show{display:flex}
-.fileinfo .ic{flex:none;width:40px;height:48px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:11px;display:grid;place-items:center}
-.fileinfo .meta{flex:1;min-width:0}
-.fileinfo .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
-.fileinfo .meta span{color:var(--sub);font-size:14px}
-.link{background:none;border:0;color:var(--blue);font:inherit;font-size:15px;padding:6px;cursor:pointer}
-
-/* segmented */
-.segmented{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:10px;padding:2px;margin:14px 0 12px;position:relative}
-.segmented button{appearance:none;border:0;background:none;font:inherit;font-size:15px;font-weight:600;padding:8px;border-radius:8px;color:var(--text);cursor:pointer;position:relative;z-index:1}
-.segmented .thumb{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);background:var(--card);border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,.12),0 1px 1px rgba(0,0,0,.04);transition:transform .25s cubic-bezier(.3,.7,.3,1)}
-.segmented.r .thumb{transform:translateX(100%)}
-.range{display:none;gap:10px;align-items:end}
+.file{display:none;align-items:center;gap:12px}
+.file.show{display:flex}
+.file .ic{flex:none;width:42px;height:52px;border-radius:7px;background:var(--red);color:#fff;font:700 11px/52px inherit;text-align:center}
+.file .meta{flex:1;min-width:0}
+.file .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.file .meta span{color:var(--sub);font-size:14px}
+.link{appearance:none;border:0;background:none;color:var(--blue);font-size:15px;font-weight:600;padding:8px;cursor:pointer}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:11px;padding:2px}
+.seg button{appearance:none;border:0;background:none;font-size:15px;font-weight:600;padding:9px;border-radius:9px;cursor:pointer;position:relative;z-index:1}
+.seg .th{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);background:var(--card);border-radius:9px;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.seg.r .th{transform:translateX(100%)}
+.range{display:none;gap:10px;margin-top:12px}
 .range.show{display:flex}
-.range label{flex:1;font-size:13px;color:var(--sub);font-weight:500}
-.range input{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:0;background:var(--fill);color:var(--text);outline:none}
+.range label{flex:1;font-size:13px;color:var(--sub);font-weight:600}
+.range input{display:block;width:100%;margin-top:5px;font:inherit;font-size:18px;padding:11px 12px;border-radius:12px;border:0;background:var(--fill);color:var(--text);outline:none}
 .range input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 35%,transparent)}
 .blocks{display:none;margin-top:14px}
 .blocks.show{display:block}
-.blocks .bh{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);flex-wrap:wrap}
-.blocks .bh input{width:64px;font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:0;background:var(--fill);color:var(--text);text-align:center}
+.blocks .bh{font-size:14px;color:var(--sub);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.blocks .bh input{width:62px;font:inherit;font-size:15px;padding:6px;border:0;border-radius:8px;background:var(--fill);color:var(--text);text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{appearance:none;border:0;font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:99px;background:var(--fill);color:var(--text);cursor:pointer}
+.chip{appearance:none;border:0;font-size:14px;font-weight:600;padding:8px 13px;border-radius:99px;background:var(--fill);cursor:pointer;transition:background .2s,color .2s}
 .chip.on{background:var(--blue);color:#fff}
-.note{font-size:13px;color:var(--sub);margin-top:10px}
-.warn{display:none;font-size:14px;margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--orange) 14%,transparent);color:var(--text)}
-.warn.show{display:block}
-.err{background:color-mix(in srgb,var(--red) 14%,transparent)}
-
-.btn{appearance:none;border:0;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font:inherit;font-size:17px;font-weight:600;padding:14px 16px;border-radius:14px;cursor:pointer;text-decoration:none;transition:transform .1s,opacity .2s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.98)}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.secondary{background:var(--fill);color:var(--blue)}
-.btn.ghost{background:none;color:var(--blue);padding:10px}
-.btn[disabled],.btn.dis{opacity:.4;pointer-events:none}
-.btn svg{width:20px;height:20px;flex:none}
-.btnrow{display:grid;gap:10px;margin-top:14px}
-.btnrow.two{grid-template-columns:1fr 1fr}
-
-/* summary */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:var(--fill);border-radius:14px;padding:12px 14px}
-.stat b{display:block;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.4}
+.msg{display:none;font-size:14px;line-height:1.4;margin-top:12px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,var(--orange) 15%,transparent)}
+.msg.show{display:block}
+.msg.err{background:color-mix(in srgb,var(--red) 15%,transparent)}
+.msg.info{background:color-mix(in srgb,var(--blue) 11%,transparent)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--fill);border-radius:15px;padding:12px 14px}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
 .stat span{font-size:13px;color:var(--sub)}
-.stat.hl b{color:var(--blue)}
-.summary-lines{margin:12px 0 0;padding:0;list-style:none;font-size:15px}
-.summary-lines li{padding:9px 0;border-top:.5px solid var(--sep);display:flex;justify-content:space-between;gap:12px}
-.summary-lines li span:last-child{color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
-.empty{color:var(--sub);font-size:15px;text-align:center;padding:8px 0}
-
-/* player */
-.player{border-radius:14px;background:var(--fill);overflow:hidden;margin-top:4px}
-.player .ex{font-size:12px;color:var(--sub);padding:10px 14px 0;font-weight:500}
-.player svg.scene{display:block;width:100%;height:auto;aspect-ratio:400/260}
-.caption{display:flex;gap:10px;align-items:flex-start;padding:4px 14px 10px;min-height:66px}
-.caption .stepno{flex:none;font-size:12px;font-weight:700;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent);border-radius:99px;padding:3px 8px;margin-top:2px;font-variant-numeric:tabular-nums}
-.caption p{margin:0;font-size:15px}
-.pbar{position:relative;height:22px;margin:0 14px;cursor:pointer;touch-action:none}
-.pbar .track{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:var(--fill2)}
-.pbar .fillb{position:absolute;left:0;top:9px;height:4px;border-radius:2px;background:var(--blue);width:0}
-.pbar .mk{position:absolute;top:7px;width:2px;height:8px;margin-left:-1px;background:var(--card);border-radius:1px}
-.ctrls{display:flex;justify-content:center;gap:14px;padding:4px 0 12px}
-.ctrls button{appearance:none;border:0;background:var(--card);color:var(--text);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent}
-.ctrls button.play{background:var(--blue);color:#fff;width:56px;height:56px;margin-top:-5px}
-.ctrls button:active{transform:scale(.94)}
-.ctrls svg{width:20px;height:20px}
-.ctrls .play svg{width:24px;height:24px}
-
-.donebtn{appearance:none;border:0;margin-top:12px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:16px;font-weight:600;padding:12px;border-radius:14px;background:var(--fill);color:var(--text);cursor:pointer}
-.donebtn .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--fill2);display:grid;place-items:center;transition:all .2s}
-.donebtn.on .ck{background:var(--green);border-color:var(--green)}
-.donebtn .ck svg{width:13px;height:13px;color:#fff;opacity:0}
-.donebtn.on .ck svg{opacity:1}
-.tips{margin:14px 0 0;padding:0 0 0 20px;font-size:14px;color:var(--sub)}
-.tips li{margin:4px 0}
-.tips b{color:var(--text);font-weight:600}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--fill);color:var(--sub);margin-left:auto}
-.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .8s linear infinite}
+.stat.hl{background:color-mix(in srgb,var(--blue) 12%,transparent)} .stat.hl b{color:var(--blue)}
+.rows{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.rows li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:.5px solid var(--sep)}
+.rows li span:last-child{color:var(--sub);text-align:right}
+.busy{display:none;align-items:center;gap:10px;color:var(--sub);font-size:15px;padding:6px 0}
+.busy.show{display:flex}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--fill2);border-top-color:var(--blue);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-footer{text-align:center;color:var(--sub);font-size:13px;padding:20px 16px}
 
-/* SVG scene classes */
-.s-printer{fill:var(--pr)} .s-lid{fill:var(--pr2)} .s-slot{fill:#1c1c1e;opacity:.55}
-.s-tray{fill:var(--tray)} .s-wall{fill:var(--wall)} .s-floor{stroke:var(--sep);stroke-width:1.5}
-.s-paper{fill:#fff;stroke:var(--paperStroke);stroke-width:.8}
-.s-person{fill:var(--sub);opacity:.55}
-.t{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:var(--sub);font-size:9px}
-.t.b{font-weight:700} .t.dark{fill:var(--text)} .t.blue{fill:var(--blue)} .t.orange{fill:var(--orange)} .t.green{fill:var(--green)} .t.red{fill:var(--red)}
+/* lista azioni */
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15px;line-height:1.4}
+.todo li+li{border-top:.5px solid var(--sep)}
+.todo .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:-1px}
+.todo b{font-weight:650}
+
+/* pulsanti */
+.btn{appearance:none;border:0;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:17px;font-weight:600;padding:15px 16px;border-radius:15px;cursor:pointer;text-decoration:none;transition:transform .12s,opacity .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.b-blue{background:var(--blue);color:#fff}
+.b-orange{background:var(--orange);color:#fff}
+.b-soft{background:var(--fill);color:var(--blue)}
+.btn.dis,.btn:disabled{opacity:.38;pointer-events:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.row2.one{grid-template-columns:1fr}
+
+/* barra azioni in basso */
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.actions .wrap{display:flex;gap:10px}
+.actions .back{flex:0 0 auto;width:auto;padding:15px 18px;background:var(--fill);color:var(--text)}
+.actions .next{flex:1}
+
+/* scena animata */
+.player{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.stage{position:relative;height:370px;overflow:hidden;perspective:1300px;perspective-origin:50% 35%;background:radial-gradient(120% 90% at 50% 0%,var(--stage1),var(--stage2));cursor:pointer;touch-action:manipulation}
+.stage .ex{position:absolute;left:12px;top:10px;z-index:5;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--sub);background:color-mix(in srgb,var(--card) 75%,transparent);padding:4px 9px;border-radius:99px}
+.stage .pz{position:absolute;right:12px;top:10px;z-index:5;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--card) 75%,transparent);display:grid;place-items:center;opacity:0;transition:opacity .25s}
+.stage.paused .pz{opacity:1}
+.stage .pz svg{width:14px;height:14px}
+.world{position:absolute;left:50%;top:69%;transform-style:preserve-3d}
+.o{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.pl{position:absolute;left:0;top:0}
+.desk{background:radial-gradient(closest-side,var(--desk),var(--desk2));border-radius:50%}
+.shadow{background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));}
+.support{background:linear-gradient(var(--tray),color-mix(in srgb,var(--tray) 70%,#000));border-radius:10px 10px 4px 4px;opacity:.9}
+.otray{background:linear-gradient(color-mix(in srgb,var(--tray) 85%,#fff),var(--tray));border-radius:4px 4px 12px 12px}
+.pf{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.prn .front{background:linear-gradient(var(--pfront1),var(--pfront2));border-radius:6px}
+.prn .top{background:var(--ptop);border-radius:6px}
+.prn .left,.prn .right{background:var(--pside);border-radius:6px}
+.prn .back{background:var(--pback)}
+.prn .slot{position:absolute;left:40px;right:40px;top:58px;height:11px;border-radius:6px;background:#2c2c2e;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.prn .tslot{position:absolute;left:36px;right:36px;top:14px;height:12px;border-radius:5px;background:#2c2c2e}
+.prn .panel{position:absolute;right:20px;top:20px;width:52px;height:16px;border-radius:8px;background:rgba(0,0,0,.08)}
+.prn .led{position:absolute;left:22px;top:22px;width:10px;height:10px;border-radius:50%;background:#8e8e93}
+.prn .led i{position:absolute;inset:-3px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);opacity:0}
+.prn .tank{position:absolute;bottom:14px;width:12px;height:22px;border-radius:3px}
+.sf{position:absolute;left:0;top:0;width:150px;height:212px;margin:-106px 0 0 -75px;background:#fff;border-radius:3px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.sf.b{transform:rotateX(180deg)}
+.pp{position:absolute;inset:0;opacity:0}
+.pp .hd{height:24px;background:var(--blue);color:#fff;font:800 9px/24px -apple-system,Helvetica,Arial;letter-spacing:.14em;text-align:center}
+.pp.ev .hd{background:var(--orange)}
+.pp .ln{height:6px;border-radius:3px;background:#e2e2e7;margin:8px 18px 0}
+.pp .num{font:800 70px/1 -apple-system,Helvetica,Arial;text-align:center;color:var(--blue);margin:12px 0 2px;letter-spacing:-.04em}
+.pp.ev .num{color:var(--orange)}
+.pp .ft{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:600 10px -apple-system,Helvetica,Arial;color:#8e8e93}
+.pp.bl{display:flex;align-items:center;justify-content:center;text-align:center;font:700 13px/1.3 -apple-system,Helvetica,Arial;color:#aeaeb2}
+.pp.bl span{border:2px dashed #d1d1d6;border-radius:10px;padding:14px 10px;margin:14px}
+.mkb,.mkt{position:absolute;left:0;right:0;height:9px;background:var(--green)}
+.mkb{bottom:0} .mkt{top:0}
+.mkl{position:absolute;left:0;right:0;text-align:center;font:800 9px -apple-system,Helvetica,Arial;color:var(--green);letter-spacing:.05em}
+.blanklbl{position:absolute;left:0;right:0;top:44%;text-align:center;font:800 15px -apple-system,Helvetica,Arial;color:#aeaeb2;letter-spacing:.06em}
+.hdghost{position:absolute;left:6px;right:6px;bottom:6px;height:22px;border:2px dashed #c7c7cc;border-radius:5px;font:700 8.5px/18px -apple-system,Helvetica,Arial;color:#aeaeb2;text-align:center}
+.ov{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bb{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;will-change:transform,left,top}
+.tag{font:700 13px -apple-system,Helvetica,Arial;padding:6px 11px;border-radius:99px;background:var(--card);color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.tag.blue{background:var(--blue);color:#fff} .tag.orange{background:var(--orange);color:#fff} .tag.green{background:var(--green);color:#fff} .tag.red{background:var(--red);color:#fff}
+.tag.sm{font-size:12px;padding:4px 9px}
+.hand{font-size:46px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.cap{display:flex;gap:10px;align-items:flex-start;padding:14px 16px 6px;min-height:76px}
+.cap .no{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--blue);border-radius:99px;padding:3px 9px;margin-top:2px;font-variant-numeric:tabular-nums}
+.cap p{margin:0;font-size:16px;line-height:1.38;font-weight:500;transition:opacity .2s}
+.dots{display:flex;gap:6px;padding:4px 16px 0}
+.dots button{appearance:none;border:0;flex:1;height:22px;padding:9px 0;background:none;cursor:pointer}
+.dots button i{display:block;height:4px;border-radius:2px;background:var(--fill2);overflow:hidden;position:relative}
+.dots button i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue)}
+.ctr{display:flex;justify-content:center;align-items:center;gap:18px;padding:6px 0 16px}
+.ctr button{appearance:none;border:0;background:var(--fill);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.ctr button:active{transform:scale(.92)}
+.ctr .pp2{width:58px;height:58px;background:var(--blue);color:#fff}
+.ctr svg{width:19px;height:19px} .ctr .pp2 svg{width:24px;height:24px}
+
+/* schermata finale */
+.done-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 0 6px}
+.flipdemo{width:150px;height:200px;perspective:800px;margin:10px auto 18px}
+.flipdemo .c{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:fd 4s cubic-bezier(.6,0,.3,1) infinite}
+.flipdemo .f{position:absolute;inset:0;border-radius:6px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 0 1px rgba(0,0,0,.1);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 64px -apple-system,Helvetica,Arial}
+.flipdemo .f small{font:600 12px -apple-system,Helvetica,Arial;color:#8e8e93;margin-top:4px}
+.flipdemo .f1{color:var(--blue)}
+.flipdemo .f2{color:var(--orange);transform:rotateY(180deg)}
+@keyframes fd{0%,35%{transform:rotateY(0)}50%,85%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.tips{margin:0;padding:0 0 0 18px;font-size:14.5px;color:var(--sub);line-height:1.45}
+.tips li{margin:6px 0} .tips b{color:var(--text)}
+@media (prefers-reduced-motion:reduce){.screen.in-r,.screen.in-l{animation:none}.flipdemo .c{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
 <header class="top">
-<h1>Fronte/Retro<br>Manuale</h1>
-<p>Prepara i PDF per stampare su due lati con stampanti a caricamento posteriore verticale e uscita anteriore (es. HP Smart Tank 5100).</p>
-<div class="badge-local">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-Elaborazione locale: il file non lascia il dispositivo
+<div class="wrap">
+<div class="brand"><b>Fronte/Retro Manuale</b>
+<span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tutto in locale</span></div>
+<nav class="steps" id="steps">
+<button class="st" data-s="0"><i></i><em>1 · PDF</em></button>
+<button class="st" data-s="1"><i></i><em>2 · Fronte</em></button>
+<button class="st" data-s="2"><i></i><em>3 · Capovolgi</em></button>
+<button class="st" data-s="3"><i></i><em>4 · Retro</em></button>
+</nav>
 </div>
 </header>
 
-<nav class="progress" aria-label="Avanzamento">
-<div class="segs">
-<div class="seg" data-go="card-doc"><i></i>PDF pronto</div>
-<div class="seg" data-go="card-p1"><i></i>Passata 1</div>
-<div class="seg" data-go="card-flip"><i></i>Capovolgi</div>
-<div class="seg" data-go="card-p2"><i></i>Passata 2</div>
-</div>
-</nav>
+<main class="wrap">
 
-<div class="section-title">Documento</div>
-<section class="card" id="card-doc">
+<!-- 0 · DOCUMENTO -->
+<section class="screen show" data-screen="0">
+<div class="kicker k1">Passo 1 di 4</div>
+<h1>Scegli il PDF</h1>
+<p class="lead">Lo divido in due file: uno per il fronte, uno per il retro. Il file resta sul tuo dispositivo.</p>
+
 <label class="drop" id="drop">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9 14 3-3 3 3"/></svg>
-<b>Scegli un PDF</b>
-<span>Tocca per selezionarlo da File, oppure trascinalo qui</span>
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9 14 3-3 3 3"/></svg></div>
+<b>Tocca per scegliere un PDF</b>
+<span>oppure trascinalo qui</span>
 <input type="file" id="file" accept="application/pdf,.pdf">
 </label>
-<div class="fileinfo" id="fileinfo">
-<div class="ic">PDF</div>
-<div class="meta"><b id="fname">—</b><span id="fmeta">—</span></div>
-<button class="link" id="change">Cambia</button>
-</div>
 
-<div id="rangeBox" style="display:none">
-<div class="segmented" id="seg" role="tablist">
-<div class="thumb"></div>
-<button data-m="all" role="tab">Tutto il documento</button>
-<button data-m="range" role="tab">Intervallo</button>
+<div id="loaded" style="display:none">
+<div class="card">
+<div class="file show"><div class="ic">PDF</div><div class="meta"><b id="fname">—</b><span id="fmeta">—</span></div><button class="link" id="change">Cambia</button></div>
 </div>
+<div class="card">
+<h3>Cosa stampare</h3>
+<div class="seg" id="seg"><div class="th"></div><button data-m="all">Tutto</button><button data-m="range">Intervallo</button></div>
 <div class="range" id="range">
 <label>Dalla pagina<input type="number" id="from" inputmode="numeric" min="1" value="1"></label>
 <label>Alla pagina<input type="number" id="to" inputmode="numeric" min="1" value="1"></label>
 </div>
 <div class="blocks" id="blocks">
-<div class="bh">Blocchi rapidi da <input type="number" id="bsize" inputmode="numeric" value="40" min="2" step="2"> pagine:</div>
+<div class="bh">Blocchi da <input type="number" id="bsize" inputmode="numeric" value="40" min="2" step="2"> pagine:</div>
 <div class="chips" id="chips"></div>
-<div class="note">Stampare a blocchi di 30–40 pagine evita che il vassoio d'uscita trabocchi. I blocchi hanno sempre un numero pari di pagine, così ognuno inizia da una pagina dispari.</div>
+<div class="note">Con documenti lunghi stampa a blocchi di 30–40 pagine, così il vassoio d'uscita non trabocca.</div>
 </div>
-<div class="warn" id="warn"></div>
-<div class="btnrow"><button class="btn primary" id="go">Prepara i PDF</button></div>
+<div class="msg" id="warn"></div>
 </div>
-<div class="warn err" id="err"></div>
-</section>
-
-<div class="section-title">Riepilogo</div>
-<section class="card" id="card-sum">
-<div class="empty" id="sumEmpty">Carica un PDF per vedere quanti fogli ti servono.</div>
-<div id="sumBody" style="display:none">
+<div class="card">
+<h3>Riepilogo</h3>
+<div class="busy" id="busy"><span class="spin"></span>Preparo i PDF…</div>
+<div id="sum">
 <div class="stats">
-<div class="stat hl"><b id="stSheets">0</b><span>fogli di carta necessari</span></div>
-<div class="stat"><b id="stPages">0</b><span>pagine da stampare</span></div>
-<div class="stat"><b id="stP1">0</b><span>pagine nella Passata 1</span></div>
-<div class="stat"><b id="stP2">0</b><span>pagine nella Passata 2</span></div>
+<div class="stat hl"><b id="stSheets">0</b><span>fogli di carta</span></div>
+<div class="stat"><b id="stPages">0</b><span>pagine</span></div>
 </div>
-<ul class="summary-lines">
-<li><span>Intervallo</span><span id="slRange">—</span></li>
-<li><span>Fronte (Passata 1)</span><span id="slP1">—</span></li>
-<li><span>Retro (Passata 2)</span><span id="slP2">—</span></li>
-<li><span>Pagina bianca aggiunta</span><span id="slBlank">—</span></li>
+<ul class="rows">
+<li><span>Fronte</span><span id="slP1">—</span></li>
+<li><span>Retro</span><span id="slP2">—</span></li>
 </ul>
+<div class="msg info" id="blankNote"></div>
 </div>
+</div>
+</div>
+<div class="msg err" id="err"></div>
 </section>
 
-<div class="section-title">Stampa</div>
-
-<section class="card" id="card-p1">
-<h2><span class="num">1</span>Passata 1 · Fronte <span class="pill" id="p1pill">pagine dispari</span></h2>
-<p class="lead">Carica i fogli bianchi in verticale nel vassoio posteriore e stampa il primo PDF.</p>
+<!-- 1 · FRONTE -->
+<section class="screen" data-screen="1">
+<div class="kicker k1">Passo 2 di 4</div>
+<h1>Stampa il fronte</h1>
+<p class="lead" id="p1lead">Carica i fogli bianchi e stampa il primo PDF.</p>
 <div class="player" id="pl1"></div>
-<div class="btnrow">
-<a class="btn primary dis" id="p1open" target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
-Apri per Stampare</a>
-<div class="btnrow two" style="margin-top:0">
-<a class="btn secondary dis" id="p1dl">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-Scarica PDF</a>
-<button class="btn secondary dis" id="p1share">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>
-Condividi</button>
-</div>
-</div>
-<button class="donebtn" data-done="1"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Passata 1 stampata</button>
-</section>
-
-<section class="card" id="card-flip">
-<h2><span class="num purple">↻</span>Capovolgi il mazzo</h2>
-<p class="lead">Il passaggio più importante: non mischiare i fogli e non ruotarli a destra o a sinistra.</p>
-<div class="player" id="pl2"></div>
-<ol class="tips">
-<li>Prendi <b>tutto il mazzo</b> dal vassoio d'uscita, senza cambiare l'ordine dei fogli.</li>
-<li>Tienilo davanti a te con il testo leggibile, <b>intestazione in alto</b>.</li>
-<li>Ribaltalo <b>in verticale</b>: il bordo inferiore sale verso l'alto (come la pagina di un blocco note rilegato in alto).</li>
-<li>Ora vedi il <b>lato bianco</b> e l'intestazione è in basso: inseriscilo così nel vassoio posteriore.</li>
-</ol>
-<button class="donebtn" data-done="2"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Mazzo capovolto e reinserito</button>
-</section>
-
-<section class="card" id="card-p2">
-<h2><span class="num orange">2</span>Passata 2 · Retro <span class="pill" id="p2pill">pagine pari</span></h2>
-<p class="lead">Con il lato bianco rivolto verso di te, stampa il secondo PDF.</p>
-<div class="player" id="pl3"></div>
-<div class="warn" id="p2note"></div>
-<div class="btnrow">
-<a class="btn primary dis" id="p2open" target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
-Apri per Stampare</a>
-<div class="btnrow two" style="margin-top:0">
-<a class="btn secondary dis" id="p2dl">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
-Scarica PDF</a>
-<button class="btn secondary dis" id="p2share">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>
-Condividi</button>
-</div>
-</div>
-<ul class="tips">
-<li>Nella finestra di stampa scegli <b>solo fronte</b> (niente fronte/retro automatico) e lascia invariati formato e scala in entrambe le passate.</li>
-<li>A fine stampa il foglio con le pagine 1–2 è in cima (si vede la pagina 2) e l'ultimo foglio è in fondo.</li>
-<li>Prima volta? Fai una prova con un documento di 3–4 pagine.</li>
+<div class="card">
+<ul class="todo">
+<li><span class="n">1</span><span>Metti <b id="p1sheets">i fogli</b> bianchi nel <b>vassoio posteriore</b>.</span></li>
+<li><span class="n">2</span><span>Stampa il PDF del fronte (<b id="p1pages">pagine dispari</b>), solo fronte.</span></li>
+<li><span class="n">3</span><span>Lascia i fogli nel vassoio d'uscita, <b>senza mischiarli</b>.</span></li>
 </ul>
-<button class="donebtn" data-done="3"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>Passata 2 stampata</button>
-<button class="btn ghost" id="nextBlock" style="display:none;margin-top:6px">Passa al blocco successivo →</button>
+<div class="row2 one" style="margin-top:12px"><a class="btn b-blue dis" id="p1open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Apri per Stampare</a></div>
+<div class="row2" id="p1row"><a class="btn b-soft dis" id="p1dl">Scarica PDF</a><button class="btn b-soft dis" id="p1share">Condividi</button></div>
+</div>
 </section>
 
-<footer>Nessun dato viene inviato: il PDF è elaborato nel browser con pdf-lib.</footer>
+<!-- 2 · CAPOVOLGI -->
+<section class="screen" data-screen="2">
+<div class="kicker k2">Passo 3 di 4</div>
+<h1>Capovolgi il mazzo</h1>
+<p class="lead">Il passaggio più importante. Guarda l'animazione e ripeti gli stessi movimenti.</p>
+<div class="player" id="pl2"></div>
+<div class="card">
+<ul class="todo">
+<li><span class="n">1</span><span>Prendi <b>tutto il mazzo</b> dal vassoio d'uscita, senza cambiare l'ordine.</span></li>
+<li><span class="n">2</span><span>Tienilo davanti a te: <b>testo leggibile, intestazione in alto</b>.</span></li>
+<li><span class="n">3</span><span>Ribaltalo <b>in verticale</b>: il bordo di sotto sale in alto, come la pagina di un blocco note.</span></li>
+<li><span class="n">4</span><span>Ora vedi il <b>lato bianco</b>: rimettilo così nel vassoio posteriore. <b>Non ruotarlo</b> a destra o a sinistra.</span></li>
+</ul>
 </div>
+</section>
 
-<template id="playerTpl">
-<div class="ex"></div>
-<svg class="scene" viewBox="0 0 400 260" role="img"></svg>
-<div class="caption"><span class="stepno">1/1</span><p></p></div>
-<div class="pbar"><div class="track"></div><div class="fillb"></div><div class="marks"></div></div>
-<div class="ctrls">
-<button data-a="restart" aria-label="Ricomincia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+<!-- 3 · RETRO -->
+<section class="screen" data-screen="3">
+<div class="kicker k3">Passo 4 di 4</div>
+<h1>Stampa il retro</h1>
+<p class="lead">Lato bianco verso di te: ora stampa il secondo PDF.</p>
+<div class="player" id="pl3"></div>
+<div class="card">
+<div class="msg info" id="p2note" style="margin-top:0;margin-bottom:12px"></div>
+<ul class="todo">
+<li><span class="n">1</span><span>Controlla: <b>lato bianco verso di te</b>, intestazione in basso.</span></li>
+<li><span class="n">2</span><span>Stampa il PDF del retro (<b id="p2pages">pagine pari</b>), solo fronte, stesse impostazioni di prima.</span></li>
+</ul>
+<div class="row2 one" style="margin-top:12px"><a class="btn b-orange dis" id="p2open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Apri per Stampare</a></div>
+<div class="row2" id="p2row"><a class="btn b-soft dis" id="p2dl">Scarica PDF</a><button class="btn b-soft dis" id="p2share">Condividi</button></div>
+</div>
+</section>
+
+<!-- 4 · FATTO -->
+<section class="screen" data-screen="4">
+<div class="done-hero">
+<div class="kicker k4">Completato</div>
+<h1>Stampa finita!</h1>
+<div class="flipdemo"><div class="c"><div class="f f1">1<small>fronte</small></div><div class="f f2">2<small>retro</small></div></div></div>
+</div>
+<div class="card">
+<ul class="tips">
+<li>Ogni foglio ha la pagina dispari davanti e la pari dietro.</li>
+<li>In cima al mazzo c'è il foglio <b>1–2</b> (vedi la pagina 2); l'ultimo foglio è in fondo.</li>
+<li>Se qualcosa non torna, rifai la prova con 3–4 pagine e ricontrolla il passo 3.</li>
+</ul>
+</div>
+<div class="msg info" id="doneNext"></div>
+</section>
+</main>
+
+<footer class="actions"><div class="wrap">
+<button class="btn back" id="back" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button class="btn b-blue next" id="next">Avanti</button>
+</div></footer>
+
+<template id="tplPlayer">
+<div class="stage"><span class="ex"></span><span class="pz"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg></span></div>
+<div class="dots"></div>
+<div class="cap"><span class="no">1/1</span><p></p></div>
+<div class="ctr">
+<button data-a="restart" aria-label="Ricomincia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
 <button data-a="prev" aria-label="Passo precedente"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6z"/><path d="M19 5v14L9 12z"/></svg></button>
-<button data-a="play" class="play" aria-label="Riproduci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+<button data-a="play" class="pp2" aria-label="Riproduci"></button>
 <button data-a="next" aria-label="Passo successivo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5z"/><path d="M5 5v14l10-7z"/></svg></button>
 </div>
 </template>
 
-<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"
-onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';document.head.appendChild(s);"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';document.head.appendChild(s);"></script>
 <script>
 'use strict';
-/* =========================================================
-MOTORE DI ANIMAZIONE (timeline con keyframe, controllabile)
-========================================================= */
-const NS = 'http://www.w3.org/2000/svg';
-function E(tag, attrs, parent, text){
-const el = document.createElementNS(NS, tag);
-for (const k in attrs) el.setAttribute(k, attrs[k]);
-if (text != null) el.textContent = text;
-if (parent) parent.appendChild(el);
-return el;
+/* ================= MOTORE ANIMAZIONI (keyframe + controlli) ================= */
+const CAM = {rx:-17, ry:-28};
+const DEF = {x:0,y:0,z:0,rx:0,ry:0,s:1,op:1};
+const EASE = {io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, in:p=>p*p*p, out:p=>1-Math.pow(1-p,3), lin:p=>p,
+back:p=>{const c=1.4;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2);}};
+class TL{
+constructor(){this.tr=new Map();}
+k(el,p){let t=this.tr.get(el);if(!t){t={};this.tr.set(el,t);}return t[p]||(t[p]=[]);}
+set(el,p,t,v){const k=this.k(el,p);if(k.length)k.push([t,k[k.length-1][1]]);k.push([t,v]);}
+to(el,p,t0,t1,v,e){const k=this.k(el,p);const l=k.length?k[k.length-1][1]:DEF[p];k.push([t0,l]);k.push([t1,v,e||'io']);}
+init(el,o){for(const p in o)this.set(el,p,0,o[p]);}
+move(el,t0,t1,o,e){for(const p in o)this.to(el,p,t0,t1,o[p],e);}
+pulse(el,t){this.to(el,'s',t,t+.2,1.25,'out');this.to(el,'s',t+.2,t+.5,1,'io');}
 }
-const DEF = {tx:0, ty:0, rot:0, sx:1, sy:1, s:1, op:1};
-const EASE = {
-io: p => p<.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2,3)/2,
-in: p => p*p,
-out: p => 1-(1-p)*(1-p),
-lin: p => p
-};
-class TL {
-constructor(){ this.tracks = new Map(); }
-k(el,p){ let t=this.tracks.get(el); if(!t){t={}; this.tracks.set(el,t);} return t[p] || (t[p]=[]); }
-set(el,p,t,v){ const k=this.k(el,p); if(k.length) k.push([t,k[k.length-1][1]]); k.push([t,v]); return this; }
-to(el,p,t0,t1,v,e){ const k=this.k(el,p); const last=k.length?k[k.length-1][1]:DEF[p]; k.push([t0,last]); k.push([t1,v,e||'io']); return this; }
-init(el,o){ for(const p in o) this.set(el,p,0,o[p]); return this; }
-pulse(el,t){ this.to(el,'s',t,t+.22,1.6,'out'); this.to(el,'s',t+.22,t+.5,1,'io'); }
-}
-function val(k,t){
-let i=0; while(i<k.length && k[i][0]<=t) i++;
-if(i===0) return k[0][1];
-if(i===k.length) return k[k.length-1][1];
-const a=k[i-1], b=k[i];
-const d=b[0]-a[0]; if(d<=0) return b[1];
-return a[1]+(b[1]-a[1])*EASE[b[2]||'io']((t-a[0])/d);
-}
+function val(k,t){let i=0;while(i<k.length&&k[i][0]<=t)i++;if(i===0)return k[0][1];if(i===k.length)return k[k.length-1][1];
+const a=k[i-1],b=k[i],d=b[0]-a[0];if(d<=0)return b[1];return a[1]+(b[1]-a[1])*EASE[b[2]||'io']((t-a[0])/d);}
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IC_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const IC_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
+const IC_REPLAY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
 
-const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function makePlayer(host, build, exampleLabel){
-host.appendChild(document.getElementById('playerTpl').content.cloneNode(true));
-const svg = host.querySelector('svg.scene');
-const cap = host.querySelector('.caption p');
-const stepno = host.querySelector('.stepno');
-const fill = host.querySelector('.fillb');
-const marks = host.querySelector('.marks');
-const pbar = host.querySelector('.pbar');
-const playBtn = host.querySelector('[data-a=play]');
-const ex = host.querySelector('.ex');
-let tl, steps=[], dur=1, t=0, playing=false, target=null, last=0, raf=0, curStep=-1, seen=false;
-
-const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
-const ICON_REPLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
-
-function stepAt(time){ let i=0; for(let j=0;j<steps.length;j++) if(steps[j].t<=time+1e-6) i=j; return i; }
+function makePlayer(host, build, label){
+host.appendChild(document.getElementById('tplPlayer').content.cloneNode(true));
+const stage=host.querySelector('.stage'), cap=host.querySelector('.cap p'), no=host.querySelector('.cap .no'),
+dots=host.querySelector('.dots'), pbtn=host.querySelector('[data-a=play]'), ex=host.querySelector('.ex');
+let tl,steps=[],dur=1,t=0,playing=false,target=null,last=0,raf=0,cur=-1,world=null,dotBars=[];
+const stepAt=x=>{let i=0;steps.forEach((s,j)=>{if(s.t<=x+1e-6)i=j;});return i;};
 function render(){
-for (const [el,tr] of tl.tracks){
-const v = Object.assign({}, DEF);
-for (const p in tr) v[p] = val(tr[p], t);
-el.setAttribute('transform', `translate(${v.tx.toFixed(2)} ${v.ty.toFixed(2)}) rotate(${v.rot.toFixed(2)}) scale(${(v.sx*v.s).toFixed(4)} ${(v.sy*v.s).toFixed(4)})`);
-el.setAttribute('opacity', Math.max(0,Math.min(1,v.op)).toFixed(3));
-if (el._flip){ const f = v.sy >= 0; el._flip[0].style.display = f?'':'none'; el._flip[1].style.display = f?'none':''; }
+for(const [el,tr] of tl.tr){
+const v=Object.assign({},DEF);let tf=false;
+for(const p in tr){v[p]=val(tr[p],t);if(p!=='op')tf=true;}
+if(tf){ if(el._bb){el.style.left=v.x+'%';el.style.top=v.y+'%';el.style.transform=`translate(-50%,-50%) scale(${v.s})`;}
+else el.style.transform=`translate3d(${v.x}px,${v.y}px,${v.z}px) rotateY(${v.ry}deg) rotateX(${v.rx}deg) scale(${v.s})`; }
+if('op' in tr){const o=Math.max(0,Math.min(1,v.op)); (el._fade||[el]).forEach(f=>f.style.opacity=o);}
 }
-const si = stepAt(t);
-if (si !== curStep){ curStep = si; cap.textContent = steps[si].text; stepno.textContent = `${si+1}/${steps.length}`; }
-fill.style.width = (100*t/dur) + '%';
+const si=stepAt(t);
+if(si!==cur){cur=si;cap.style.opacity=0;setTimeout(()=>{cap.textContent=steps[cur].text;cap.style.opacity=1;},120);no.textContent=`${si+1}/${steps.length}`;}
+dotBars.forEach((b,i)=>{const a=steps[i].t,e=i+1<steps.length?steps[i+1].t:dur;b.style.width=(Math.max(0,Math.min(1,(t-a)/(e-a)))*100)+'%';});
 }
-function updBtn(){
-playBtn.innerHTML = playing ? ICON_PAUSE : (t >= dur-1e-3 ? ICON_REPLAY : ICON_PLAY);
-playBtn.setAttribute('aria-label', playing ? 'Pausa' : 'Riproduci');
-}
-function loop(ts){
-if(!playing){ raf=0; return; }
-const dt = Math.min((ts-last)/1000, .1); last = ts;
-t += dt;
-const stop = target!=null ? target : dur;
-if (t >= stop){ t = stop; playing=false; target=null; }
-render();
-if (playing) raf = requestAnimationFrame(loop); else { raf=0; updBtn(); }
-}
-function play(until){
-if (until==null && t >= dur-1e-3) t = 0;
-target = (until==null) ? null : until;
-playing = true; last = performance.now(); updBtn();
-if (!raf) raf = requestAnimationFrame(loop);
-}
-function pause(){ playing=false; target=null; updBtn(); }
-function seek(time){ t = Math.max(0, Math.min(dur, time)); render(); }
-
-host.querySelector('.ctrls').addEventListener('click', e=>{
-const b = e.target.closest('button'); if(!b) return;
-const a = b.dataset.a; seen = true;
-if (a==='play'){ playing ? pause() : play(); }
-else if (a==='restart'){ seek(0); play(); }
-else if (a==='next'){
-if (t >= dur-1e-3){ seek(0); }
-const i = stepAt(t);
-const nt = i+1 < steps.length ? steps[i+1].t : dur;
-play(nt);
-}
-else if (a==='prev'){
-let i = stepAt(t);
-if (t - steps[i].t < .35 && i>0) i--;
-pause(); seek(steps[i].t);
-}
+function upd(){pbtn.innerHTML=playing?IC_PAUSE:(t>=dur-1e-3?IC_REPLAY:IC_PLAY);stage.classList.toggle('paused',!playing&&t>0&&t<dur-1e-3);}
+function loop(ts){if(!playing){raf=0;return;}t+=Math.min((ts-last)/1000,.1);last=ts;const stop=target??dur;
+if(t>=stop){t=stop;playing=false;target=null;}render();if(playing)raf=requestAnimationFrame(loop);else{raf=0;upd();}}
+function play(until){if(until==null&&t>=dur-1e-3)t=0;target=until??null;playing=true;last=performance.now();upd();if(!raf)raf=requestAnimationFrame(loop);}
+function pause(){playing=false;target=null;upd();}
+function seek(x){t=Math.max(0,Math.min(dur,x));render();upd();}
+host.querySelector('.ctr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+if(a==='play')playing?pause():play();
+else if(a==='restart'){seek(0);play();}
+else if(a==='next'){if(t>=dur-1e-3)seek(0);const i=stepAt(t);play(i+1<steps.length?steps[i+1].t:dur);}
+else if(a==='prev'){let i=stepAt(t);if(t-steps[i].t<.4&&i>0)i--;seek(steps[i].t);play(i+1<steps.length?steps[i+1].t:dur);}
 });
-function seekFromEvent(e){
-const r = pbar.getBoundingClientRect();
-const x = (e.touches?e.touches[0].clientX:e.clientX) - r.left;
-seek(dur * Math.max(0,Math.min(1,x/r.width)));
-}
-let dragging=false;
-pbar.addEventListener('pointerdown', e=>{ dragging=true; pause(); seen=true; seekFromEvent(e); pbar.setPointerCapture && pbar.setPointerCapture(e.pointerId); });
-pbar.addEventListener('pointermove', e=>{ if(dragging) seekFromEvent(e); });
-pbar.addEventListener('pointerup', ()=>{ dragging=false; updBtn(); });
-pbar.addEventListener('pointercancel', ()=>{ dragging=false; });
-
+stage.addEventListener('click',()=>playing?pause():play());
+function fit(){if(!world)return;const w=stage.clientWidth;const s=Math.max(.45,Math.min(.95,w/640));
+world.style.transform=`scale(${s}) rotateX(${CAM.rx}deg) rotateY(${CAM.ry}deg)`;}
+addEventListener('resize',fit);
 function rebuild(opts){
-const wasPlaying = playing; pause();
-while (svg.firstChild) svg.removeChild(svg.firstChild);
-tl = new TL();
-const r = build(svg, tl, opts);
-steps = r.steps; dur = r.duration;
-ex.textContent = exampleLabel(opts);
-marks.innerHTML = '';
-steps.forEach((s,i)=>{ if(i===0) return; const m=document.createElement('div'); m.className='mk'; m.style.left=(100*s.t/dur)+'%'; marks.appendChild(m); });
-curStep = -1; t = 0; render(); updBtn();
-if (wasPlaying) play();
+pause();if(world){world.remove();world._ov.remove();}
+world=document.createElement('div');world.className='world';stage.appendChild(world);
+world._ov=document.createElement('div');world._ov.className='ov';stage.appendChild(world._ov);
+tl=new TL();const r=build(world,tl,opts);steps=r.steps;dur=r.duration;ex.textContent=label(opts);
+dots.innerHTML='';dotBars=steps.map((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Passo '+(i+1));
+b.innerHTML='<i><b></b></i>';b.onclick=()=>{seek(s.t);play(i+1<steps.length?steps[i+1].t:dur);};dots.appendChild(b);return b.querySelector('b');});
+cur=-1;t=0;fit();render();upd();
+}
+return {rebuild, start(){fit();seek(0);if(!RM)play();}, stop:pause};
 }
 
-if ('IntersectionObserver' in window){
-const io = new IntersectionObserver(en=>{
-en.forEach(x=>{
-if (x.isIntersecting && x.intersectionRatio > .55 && !seen && !reduceMotion){ seen = true; play(); }
-if (!x.isIntersecting && playing) pause();
+/* ================= COSTRUZIONE SCENA 3D ================= */
+const W=250,H=100,D=190,PW=150,PH=212,LEAN=14;
+function el(cls,parent,html){const d=document.createElement('div');d.className=cls;if(html!=null)d.innerHTML=html;parent.appendChild(d);return d;}
+function plane(parent,w,h,tf,cls){const p=el('pl '+(cls||''),parent);Object.assign(p.style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px',transform:tf});return p;}
+function printer(world){
+const b=el('o prn',world);
+const f=(n,w,h,tf)=>{const p=el('pf '+n,b);Object.assign(p.style,{width:w+'px',height:h+'px',marginLeft:-w/2+'px',marginTop:-h/2+'px',transform:tf});return p;};
+const front=f('front',W,H,`translateZ(${D/2}px)`);
+f('back',W,H,`rotateY(180deg) translateZ(${D/2}px)`);
+f('left',D,H,`rotateY(-90deg) translateZ(${W/2}px)`);
+f('right',D,H,`rotateY(90deg) translateZ(${W/2}px)`);
+const top=f('top',W,D,`rotateX(90deg) translateZ(${H/2}px)`);
+el('slot',front);el('panel',front);const led=el('led',front,'<i></i>').firstChild;
+['#00b7eb','#ff2d92','#ffd60a','#1c1c1e'].forEach((c,i)=>{const k=el('tank',front);k.style.left=(78+i*16)+'px';k.style.background=c;k.style.opacity=.75;});
+el('tslot',top);
+return {led};
+}
+function baseWorld(world){
+plane(world,1100,800,`translate3d(0px,${H/2+1}px,40px) rotateX(90deg)`,'desk');
+plane(world,W+90,D+90,`translate3d(0px,${H/2}px,10px) rotateX(90deg)`,'shadow');
+plane(world,176,206,`translate3d(0px,-150px,-112px) rotateX(${LEAN}deg)`,'support');
+const p=printer(world);
+plane(world,176,180,`translate3d(0px,${H/2-22}px,${D/2+88}px) rotateX(90deg)`,'otray');
+const sheets=el('o',world), tags=world._ov;
+return {sheets,tags,led:p.led};
+}
+function printLayer(n,even){
+if(n==='blank') return '<div class="pp bl"><span>Pagina bianca<br>aggiunta</span></div>';
+return `<div class="pp${even?' ev':''}"><div class="hd">INTESTAZIONE</div><div class="ln"></div><div class="ln" style="margin-right:40px"></div><div class="num">${n}</div><div class="ln"></div><div class="ln" style="margin-right:60px"></div><div class="ft">pagina ${n}</div></div>`;
+}
+/* foglio con due facce: front (stampata in Passata 1) e back (stampata in Passata 2) */
+function sheet(parent,o){
+const s=el('o',parent);
+const f=el('sf f',s), b=el('sf b',s);
+if(o.front!=null) f.insertAdjacentHTML('beforeend',printLayer(o.front,false));
+if(o.back!=null) b.insertAdjacentHTML('beforeend',printLayer(o.back,true));
+if(o.marks){
+f.insertAdjacentHTML('beforeend','<div class="mkb"></div><div class="mkl" style="bottom:12px">BORDO INFERIORE</div>');
+b.insertAdjacentHTML('beforeend','<div class="mkt"></div><div class="mkl" style="top:12px">BORDO INFERIORE</div><div class="blanklbl">LATO BIANCO</div><div class="hdghost">intestazione (dietro) ↓</div>');
+}
+s._fade=[f,b]; s.pf=f.querySelector('.pp'); s.pb=b.querySelector('.pp');
+return s;
+}
+function bb(parent,html){const d=el('bb',parent,html);d._bb=true;return d;}
+/* posizioni */
+const trayY=k=>-150-(3-k)*13, trayZ=k=>-98+k*7;     // k=0 foglio più indietro (verso il muro)
+const outY=i=>H/2-27-i*3.5, OUTZ=150;
+
+function pick(tl,s,T,i,rxOut){
+tl.to(s,'y',T,T+.75,trayY(0)+110,'in');
+tl.to(s,'op',T+.4,T+.72,0,'lin');
+tl.set(s,'rx',T+.75,rxOut);tl.set(s,'z',T+.75,0);tl.set(s,'y',T+.75,outY(i));
+tl.to(s,'z',T+.85,T+1.75,OUTZ,'out');
+tl.to(s,'op',T+.85,T+1.05,1,'lin');
+}
+function ledBlink(tl,led,T){tl.to(led,'op',T+.5,T+.65,1,'lin');tl.to(led,'op',T+1.5,T+1.7,0,'lin');}
+function example(o){return o&&o.even?{n:8,odds:[1,3,5,7],backs:[2,4,6,8]}:{n:7,odds:[1,3,5,7],backs:[2,4,6,'blank']};}
+const exLabel=o=>`ESEMPIO · ${example(o).n} PAGINE · 4 FOGLI`;
+
+/* ---------- Scena Passata 1 ---------- */
+function buildP1(world,tl,o){
+const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
+const sh=ex.odds.map((p,k)=>{const s=sheet(b.sheets,{front:p});
+tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:LEAN,op:0}); tl.init(s.pf,{op:0});
+tl.to(s,'y',.25+k*.12,1.15+k*.12,trayY(k),'out'); tl.to(s,'op',.25+k*.12,.6+k*.12,1,'lin'); return s;});
+const tTray=bb(b.tags,'<span class="tag blue">Vassoio posteriore</span>'); tl.init(tTray,{x:60,y:13,op:0});
+tl.to(tTray,'op',.9,1.2,1,'lin');
+const steps=[{t:0,text:'Metti i fogli bianchi in verticale nel vassoio posteriore.'}];
+let T=2.2;
+steps.push({t:1.9,text:'La stampante prende un foglio alla volta e stampa la pagina 1 sul lato rivolto verso di te.'});
+tl.to(tTray,'op',1.9,2.1,0,'lin');
+sh.forEach((s,i)=>{
+if(i===1)steps.push({t:T-.2,text:'Ogni foglio esce davanti, stampato verso l\'alto, e si appoggia sopra il precedente.'});
+if(i===3)steps.push({t:T-.2,text:`L'ultima pagina dispari (${ex.odds[3]}) esce per ultima e finisce in cima.`});
+pick(tl,s,T,i,90); tl.set(s.pf,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-}, {threshold:[0,.55,1]});
-io.observe(svg);
-}
-return {rebuild};
+const top=bb(b.tags,`<span class="tag blue">In cima: pag. ${ex.odds[3]}</span>`); tl.init(top,{x:32,y:68,op:0});
+const bot=bb(b.tags,`<span class="tag sm">In fondo: pag. ${ex.odds[0]}</span>`); tl.init(bot,{x:30,y:93,op:0});
+steps.push({t:T,text:`Risultato: lato stampato verso l'alto, pagina ${ex.odds[0]} in fondo e ${ex.odds[3]} in cima. Non mischiare i fogli!`});
+tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back'); tl.to(bot,'op',T+.5,T+.8,1,'lin');
+return {steps,duration:T+2.6};
 }
 
-/* =========================================================
-SCENE
-========================================================= */
-const XS = [312, 302, 292, 282];          // posizioni fogli nel vassoio posteriore (dal muro verso di te)
-const outY = i => 213 - i*8;               // altezza fogli nel vassoio d'uscita
-const C = {blue:'var(--blue)', orange:'var(--orange)', green:'var(--green)'};
+/* ---------- Scena Capovolgimento ---------- */
+function buildFlip(world,tl,o){
+const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
+const stack=el('o',b.sheets);
+// foglio 1 in basso (z=0) ... ultima dispari in cima (z maggiore)
+ex.odds.forEach((p,j)=>{const s=sheet(stack,{front:p,marks:j===0||j===3});s.style.transform=`translateZ(${j*3.5}px)`;s.pf.style.opacity=1;});
+tl.init(stack,{x:0,y:outY(0),z:OUTZ,rx:90});
+const hand=bb(b.tags,'<span class="hand">✋</span>'); tl.init(hand,{x:88,y:98,op:0});
+const arr=bb(b.tags,`<svg width="70" height="130" viewBox="0 0 150 250" style="overflow:visible"><path d="M18 222 C 130 210, 130 40, 18 28" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/><path d="M40 10 L14 28 L40 46" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+tl.init(arr,{x:56,y:42,op:0});
+const lab=bb(b.tags,'<span class="tag green">Bordo inferiore ↑</span>'); tl.init(lab,{x:33,y:76,op:0});
+const nr=bb(b.tags,'<span class="tag red">✕ Non ruotare a destra/sinistra</span>'); tl.init(nr,{x:50,y:12,op:0});
+const ok=bb(b.tags,'<span class="tag">Lato bianco verso di te</span>'); tl.init(ok,{x:44,y:16,op:0});
+const steps=[{t:0,text:`Fine della Passata 1: il mazzo è nel vassoio d'uscita con la pagina ${ex.odds[3]} in cima.`}];
+steps.push({t:1.4,text:'Prendi tutto il mazzo e tienilo davanti a te: testo leggibile, intestazione in alto.'});
+tl.move(hand,1.5,2.2,{x:52,y:84,op:1});
+tl.move(stack,2.3,3.6,{y:-150,z:175,rx:0});
+tl.move(hand,2.3,3.6,{x:50,y:58});
+steps.push({t:4.3,text:'Ribaltalo in verticale: il bordo inferiore (verde) sale verso l\'alto e passa dietro.'});
+tl.to(hand,'op',4.3,4.6,0,'lin');
+tl.to(arr,'op',4.4,4.7,1,'lin'); tl.to(lab,'op',4.4,4.7,1,'lin');
+tl.to(stack,'rx',5,6.8,-180);
+tl.to(stack,'y',5,5.9,-185,'out'); tl.to(stack,'y',5.9,6.8,-150,'in');
+tl.to(lab,'y',5,6.8,18);
+steps.push({t:7.3,text:'Ora vedi il lato bianco e l\'intestazione è in basso. Non girarlo a destra o a sinistra: va solo ribaltato.'});
+tl.to(arr,'op',7.2,7.5,0,'lin'); tl.to(lab,'op',7.2,7.5,0,'lin');
+tl.to(nr,'op',7.5,7.8,1,'lin'); tl.pulse(nr,7.9);
+steps.push({t:9.6,text:'Rimettilo così nel vassoio posteriore, con il lato bianco verso di te.'});
+tl.to(nr,'op',9.6,9.9,0,'lin');
+tl.move(stack,10,11.6,{y:trayY(2),z:trayZ(1),rx:-180+LEAN});
+tl.to(ok,'op',11.5,11.9,1,'lin'); tl.to(ok,'y',11.5,12,12,'back');
+return {steps,duration:13.6};
+}
 
-function sideBase(svg){
-E('line',{x1:0,y1:228,x2:400,y2:228,class:'s-floor'},svg);
-E('rect',{x:372,y:8,width:28,height:220,class:'s-wall'},svg);
-E('text',{x:386,y:120,class:'t b','text-anchor':'middle',transform:'rotate(-90 386 120)'},svg,'MURO · RETRO');
-// persona
-const p = E('g',{class:'s-person'},svg);
-E('circle',{cx:24,cy:150,r:10},p);
-E('path',{d:'M8 214 C8 182 14 166 24 166 C34 166 40 182 40 214 Z'},p);
-E('text',{x:24,y:240,class:'t b dark','text-anchor':'middle'},svg,'TU');
-// vassoi
-E('path',{d:'M52 220 L152 220 L152 224 L49 224 Z',class:'s-tray'},svg);
-E('rect',{x:318,y:44,width:5,height:98,rx:2,class:'s-tray'},svg);
-E('text',{x:300,y:24,class:'t','text-anchor':'middle'},svg,'vassoio posteriore');
-E('text',{x:100,y:254,class:'t','text-anchor':'middle'},svg,'vassoio di uscita');
-const sheets = E('g',{},svg);
-// stampante (copre i fogli all'interno)
-E('rect',{x:150,y:138,width:180,height:88,rx:14,class:'s-printer'},svg);
-E('rect',{x:150,y:138,width:180,height:16,rx:8,class:'s-lid'},svg);
-E('rect',{x:147,y:204,width:6,height:16,rx:2,class:'s-slot'},svg);
-E('text',{x:240,y:192,class:'t b','text-anchor':'middle'},svg,'STAMPANTE');
-E('circle',{cx:170,cy:168,r:4,fill:'var(--fill2)'},svg);
-const led = E('circle',{cx:170,cy:168,r:4,fill:'var(--green)'},svg);
-const labels = E('g',{},svg);
-return {sheets, labels, led};
-}
-function mkSheet(parent){
-const g = E('g',{},parent);
-E('rect',{x:-3,y:-40,width:6,height:80,rx:1,class:'s-paper'},g);
-const L = E('rect',{x:-3,y:-40,width:2.3,height:80,rx:.8},g);
-const R = E('rect',{x:.7,y:-40,width:2.3,height:80,rx:.8},g);
-return {g,L,R};
-}
-function printSheet(tl, b, s, i, T){
-tl.to(s.g,'ty',T,T+.6,185,'in');
-tl.set(s.g,'rot',T+.6,90); tl.set(s.g,'tx',T+.6,250); tl.set(s.g,'ty',T+.6,outY(i));
-tl.to(b.led,'op',T+.45,T+.6,1); tl.to(b.led,'op',T+1.2,T+1.35,0);
-tl.to(s.g,'tx',T+.75,T+1.55,105,'out');
-}
-function example(o){ return o.even ? {n:8, odds:[1,3,5,7], backs:[2,4,6,8]} : {n:7, odds:[1,3,5,7], backs:[2,4,6,null]}; }
-const exLabel = o => `ESEMPIO · documento di ${example(o).n} pagine (4 fogli)`;
-
-/* ---------- Passata 1 ---------- */
-function buildPass1(svg, tl, o){
-const ex = example(o), b = sideBase(svg);
-tl.init(b.led,{op:0});
-const steps = [{t:0, text:'Carica i fogli bianchi in verticale nel vassoio posteriore. Si stampa il lato rivolto verso di te.'}];
-const hint = E('text',{x:276,y:104,class:'t b blue','text-anchor':'end'},b.labels,'◂ lato da stampare');
-tl.init(hint,{op:0}); tl.to(hint,'op',1,1.4,1);
-const sh = ex.odds.map((p,i)=>{
-const s = mkSheet(b.sheets);
-s.L.setAttribute('fill',C.blue); s.R.setAttribute('fill',C.blue);
-tl.init(s.g,{tx:XS[i], ty:-60, rot:0}); tl.init(s.L,{op:0}); tl.init(s.R,{op:0});
-tl.to(s.g,'ty',.2+i*.12,1+i*.12,98,'out');
-const lab = E('text',{x:0,y:0,class:'t b blue','text-anchor':'end'},b.labels,'pag. '+p);
-tl.init(lab,{tx:61, ty:outY(i)+3, op:0});
-return {s,lab,p};
-});
-let T = 2;
-steps.push({t:1.8, text:`La stampante pesca un foglio alla volta e stampa la pagina ${ex.odds[0]}: il foglio esce davanti con il lato stampato verso l'alto.`});
-tl.to(hint,'op',1.9,2.2,0);
+/* ---------- Scena Passata 2 ---------- */
+const sh0p=o=>o[0].p;
+function buildP2(world,tl,o){
+const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
+const order=ex.odds.map((p,i)=>({p,back:ex.backs[i]})).reverse(); // k=0: ultima dispari (più indietro)
+const sh=order.map((x,k)=>{const s=sheet(b.sheets,{front:x.p,back:x.back}); s.pf.style.opacity=1;
+tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:-180+LEAN,op:0}); if(s.pb)tl.init(s.pb,{op:0});
+tl.to(s,'y',.2+k*.1,1.1+k*.1,trayY(k),'out'); tl.to(s,'op',.2+k*.1,.55+k*.1,1,'lin');
+return {s,...x};});
+const tag=bb(b.tags,`<span class="tag blue">Pag. ${sh0p(order)} (dietro): presa per prima</span>`); tl.init(tag,{x:55,y:12,op:0});
+sh.forEach(x=>x.tag=null); sh[0].tag=tag;
+const hint=bb(b.tags,'<span class="tag">Lato bianco verso di te</span>'); tl.init(hint,{x:34,y:34,op:0});
+tl.to(hint,'op',1.3,1.6,1,'lin');
+const steps=[{t:0,text:'Il mazzo è nel vassoio posteriore: lato bianco verso di te, lato già stampato verso il muro.'}];
+steps.push({t:2.3,text:`Il foglio della pagina ${sh[0].p}, il più indietro, viene preso per primo.`});
+tl.to(tag,'op',2.3,2.6,1,'lin'); tl.pulse(tag,2.7); tl.to(hint,'op',2.3,2.6,0,'lin');
+let T=3.6;
 sh.forEach((x,i)=>{
-if (i===1) steps.push({t:T-.2, text:`Pagina ${x.p}: ogni nuovo foglio esce e si appoggia sopra al precedente, sempre stampato verso l'alto.`});
-if (i===sh.length-1) steps.push({t:T-.2, text:`L'ultima pagina dispari (${x.p}) finisce in cima al mazzo.`});
-printSheet(tl,b,x.s,i,T);
-tl.set(x.s.L,'op',T+.62,1);
-tl.to(x.lab,'op',T+1.3,T+1.6,1);
-T += 1.9;
+if(i===0)steps.push({t:T-.2,text:x.back==='blank'?`Sul retro della pagina ${x.p} va la pagina bianca aggiunta: così tutto resta allineato.`:`Sul retro della pagina ${x.p} viene stampata la pagina ${x.back}.`});
+if(i===1)steps.push({t:T-.2,text:`Poi la ${x.back} dietro la ${x.p}, e così via: ogni pagina pari trova il suo foglio.`});
+if(x.tag)tl.to(x.tag,'op',T,T+.3,0,'lin');
+pick(tl,x.s,T,i,-90); if(x.s.pb)tl.set(x.s.pb,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-const top = E('text',{x:108,y:outY(3)-12,class:'t b dark','text-anchor':'middle'},b.labels,`▲ in cima: pag. ${ex.odds[3]}`);
-const bot = E('text',{x:108,y:240,class:'t b dark','text-anchor':'middle'},b.labels,`in fondo: pag. ${ex.odds[0]}`);
-tl.init(top,{op:0}); tl.init(bot,{op:0});
-steps.push({t:T, text:`Risultato: lato stampato verso l'alto, pagina ${ex.odds[0]} in fondo e pagina ${ex.odds[3]} in cima. Non toccare ancora l'ordine dei fogli!`});
-tl.to(top,'op',T+.2,T+.6,1); tl.to(bot,'op',T+.4,T+.8,1);
-tl.pulse(sh[3].lab,T+.3); tl.pulse(sh[0].lab,T+.6);
-return {steps, duration:T+2.2};
+const top=bb(b.tags,'<span class="tag green">✓ In cima: foglio 1–2</span>'); tl.init(top,{x:32,y:68,op:0});
+steps.push({t:T,text:'Fatto! Ogni foglio ha la dispari davanti e la pari dietro. In cima c\'è il foglio 1–2.'});
+tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back');
+return {steps,duration:T+2.6};
 }
 
-/* ---------- Capovolgimento ---------- */
-function buildFlip(svg, tl, o){
-const ex = example(o), topP = ex.odds[3];
-E('rect',{x:128,y:46,width:144,height:94,rx:5,class:'s-tray'},svg).setAttribute('opacity','.55');
-E('text',{x:200,y:38,class:'t','text-anchor':'middle'},svg,'vassoio posteriore');
-E('rect',{x:95,y:128,width:210,height:88,rx:16,class:'s-printer'},svg);
-E('rect',{x:95,y:128,width:210,height:16,rx:8,class:'s-lid'},svg);
-E('rect',{x:130,y:196,width:140,height:8,rx:3,class:'s-slot'},svg);
-E('path',{d:'M115 213 L285 213 L300 226 L100 226 Z',class:'s-tray'},svg);
-E('text',{x:200,y:246,class:'t','text-anchor':'middle'},svg,'vassoio di uscita');
-
-// badge "non ruotare"
-const nr = E('g',{},svg);
-E('circle',{cx:0,cy:0,r:21,fill:'var(--card)',stroke:'var(--red)','stroke-width':2.5},nr);
-E('path',{d:'M-9 -4 A10 10 0 1 1 -4 8',fill:'none',stroke:'var(--sub)','stroke-width':2.4,'stroke-linecap':'round'},nr);
-E('path',{d:'M-13 -8 L-9 -3 L-4 -7',fill:'none',stroke:'var(--sub)','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},nr);
-E('line',{x1:-14,y1:14,x2:14,y2:-14,stroke:'var(--red)','stroke-width':2.8,'stroke-linecap':'round'},nr);
-E('text',{x:0,y:36,class:'t b red','text-anchor':'middle'},nr,'non ruotare');
-E('text',{x:0,y:47,class:'t b red','text-anchor':'middle'},nr,'dx / sx');
-tl.init(nr,{tx:52,ty:96,op:0});
-
-// mazzo
-const st = E('g',{},svg);
-E('rect',{x:-54,y:-69,width:120,height:150,rx:2,fill:'#e5e5ea',stroke:'#c7c7cc','stroke-width':.8},st);
-E('rect',{x:-57,y:-72,width:120,height:150,rx:2,fill:'#efeff2',stroke:'#c7c7cc','stroke-width':.8},st);
-const front = E('g',{},st);
-E('rect',{x:-60,y:-75,width:120,height:150,rx:2,class:'s-paper'},front);
-E('rect',{x:-60,y:-75,width:120,height:18,fill:C.blue},front);
-E('text',{x:0,y:-63,'text-anchor':'middle',class:'t b',fill:'#fff',style:'fill:#fff;font-size:8px;letter-spacing:.08em'},front,'INTESTAZIONE ↑');
-[[-48,80],[-40,90],[-32,70],[-24,86]].forEach(([y,w])=>E('rect',{x:-45,y,width:w,height:3.5,rx:1.5,fill:'#d1d1d6'},front));
-E('text',{x:0,y:24,'text-anchor':'middle',style:`font:700 36px -apple-system,Helvetica,Arial;fill:${C.blue}`},front,String(topP));
-[[36,84],[44,70],[52,88]].forEach(([y,w])=>E('rect',{x:-45,y,width:w,height:3.5,rx:1.5,fill:'#d1d1d6'},front));
-E('rect',{x:-60,y:69,width:120,height:6,fill:C.green},front);
-E('text',{x:0,y:65,'text-anchor':'middle',style:`font:700 7px -apple-system,Helvetica,Arial;fill:${C.green}`},front,'bordo inferiore');
-const back = E('g',{},st);
-const bi = E('g',{transform:'scale(1 -1)'},back);
-E('rect',{x:-60,y:-75,width:120,height:150,rx:2,class:'s-paper'},bi);
-E('rect',{x:-60,y:-75,width:120,height:6,fill:C.green},bi);
-E('text',{x:0,y:-62,'text-anchor':'middle',style:`font:700 7px -apple-system,Helvetica,Arial;fill:${C.green}`},bi,'bordo inferiore (ora in alto)');
-E('text',{x:0,y:2,'text-anchor':'middle',style:'font:700 13px -apple-system,Helvetica,Arial;fill:#8e8e93'},bi,'LATO BIANCO');
-E('text',{x:0,y:16,'text-anchor':'middle',style:'font:500 8px -apple-system,Helvetica,Arial;fill:#8e8e93'},bi,'(verso di te)');
-E('rect',{x:-58,y:56,width:116,height:17,fill:'none',stroke:'#aeaeb2','stroke-dasharray':'3 2'},bi);
-E('text',{x:0,y:67.5,'text-anchor':'middle',style:'font:600 7px -apple-system,Helvetica,Arial;fill:#8e8e93'},bi,'intestazione ↓ (sul retro)');
-st._flip = [front, back];
-tl.init(st,{tx:200, ty:207, sx:.95, sy:.14});
-
-// freccia di ribaltamento
-const arr = E('g',{},svg);
-E('path',{d:'M276 178 C 318 166, 318 56, 276 44',fill:'none',stroke:C.blue,'stroke-width':3,'stroke-linecap':'round'},arr);
-E('path',{d:'M284 38 L272 43 L282 52',fill:'none',stroke:C.blue,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round'},arr);
-E('text',{x:318,y:104,class:'t b blue'},arr,'il bordo');
-E('text',{x:318,y:115,class:'t b blue'},arr,'inferiore');
-E('text',{x:318,y:126,class:'t b blue'},arr,'sale ↑');
-tl.init(arr,{op:0});
-
-const hand = E('text',{x:0,y:0,'text-anchor':'middle',style:'font-size:30px'},svg,'✋');
-tl.init(hand,{tx:40, ty:270, op:0});
-
-const steps = [{t:0, text:`Fine Passata 1: il mazzo è nel vassoio d'uscita, stampato verso l'alto, con la pagina ${topP} in cima.`}];
-steps.push({t:1.2, text:`Prendi l'intero mazzo senza mischiarlo e tienilo davanti a te: pagina ${topP} leggibile, intestazione in alto.`});
-tl.to(hand,'op',1.4,1.7,1); tl.to(hand,'tx',1.4,2.3,250); tl.to(hand,'ty',1.4,2.3,232);
-tl.to(st,'ty',2.4,3.6,118); tl.to(st,'sy',2.4,3.6,1); tl.to(st,'sx',2.4,3.6,1);
-tl.to(hand,'ty',2.4,3.6,196); tl.to(hand,'tx',2.4,3.6,262);
-steps.push({t:4.2, text:'Capovolgilo in verticale: il bordo inferiore (verde) sale verso l\'alto, come la pagina di un blocco note rilegato in alto.'});
-tl.to(arr,'op',4.3,4.7,1);
-tl.to(hand,'op',4.4,4.7,0);
-tl.to(st,'sy',4.9,6.5,-1);
-tl.to(st,'ty',4.9,5.7,104,'out'); tl.to(st,'ty',5.7,6.5,118,'in');
-steps.push({t:7, text:'Ora vedi il lato bianco e l\'intestazione è in basso. Non ruotare il mazzo a destra o a sinistra: va solo ribaltato.'});
-tl.to(arr,'op',7,7.3,0);
-tl.to(nr,'op',7.2,7.6,1); tl.pulse(nr,7.7);
-steps.push({t:9.2, text:'Inseriscilo così nel vassoio posteriore: lato bianco verso di te, intestazione in basso.'});
-tl.to(nr,'op',9.2,9.5,0);
-tl.to(hand,'op',9.3,9.6,1);
-tl.to(st,'ty',9.6,11,92); tl.to(st,'sx',9.6,11,.8); tl.to(st,'sy',9.6,11,-.53);
-tl.to(hand,'ty',9.6,11,150); tl.to(hand,'tx',9.6,11,252);
-tl.to(hand,'op',11.2,11.6,0);
-return {steps, duration:12.4};
-}
-
-/* ---------- Passata 2 ---------- */
-function buildPass2(svg, tl, o){
-const ex = example(o), b = sideBase(svg);
-tl.init(b.led,{op:0});
-const order = ex.odds.map((p,i)=>({p, back:ex.backs[i]})).reverse(); // 7 per primo
-const hint1 = E('text',{x:276,y:104,class:'t b dark','text-anchor':'end'},b.labels,'◂ lato bianco');
-const h2a = E('text',{x:327,y:94,class:'t b blue'},b.labels,'lato');
-const h2b = E('text',{x:327,y:105,class:'t b blue'},b.labels,'stampato ▸');
-[hint1,h2a,h2b].forEach(h=>{ tl.init(h,{op:0}); tl.to(h,'op',1.1,1.5,1); });
-const sh = order.map((x,i)=>{
-const s = mkSheet(b.sheets);
-s.L.setAttribute('fill',C.orange); s.R.setAttribute('fill',C.blue);
-tl.init(s.g,{tx:XS[i], ty:-60, rot:0}); tl.init(s.L,{op:0}); tl.init(s.R,{op:1});
-tl.to(s.g,'ty',.2+i*.12,1+i*.12,98,'out');
-const tag = E('text',{x:0,y:0,class:'t b blue','text-anchor':'middle'},b.labels,String(x.p));
-tl.init(tag,{tx:XS[i], ty:52, op:0}); tl.to(tag,'op',1.1,1.5,1);
-const lab = E('text',{x:0,y:0,class:'t b dark','text-anchor':'end'},b.labels,`${x.back ?? 'bianca'} / ${x.p}`);
-tl.init(lab,{tx:61, ty:outY(i)+3, op:0});
-return {s,tag,lab,...x};
-});
-const steps = [{t:0, text:'Inserisci il mazzo così com\'è: lato bianco verso di te, lato già stampato verso il retro (muro).'}];
-steps.push({t:2, text:`Il foglio con la pagina ${sh[0].p} (l'ultima dispari) è il primo a essere pescato.`});
-tl.pulse(sh[0].tag,2.3);
-[hint1,h2a,h2b].forEach(h=>tl.to(h,'op',3,3.3,0));
-let T = 3.4;
-sh.forEach((x,i)=>{
-if (i===0) steps.push({t:T-.2, text: x.back==null
-? `Prima viene "stampata" la pagina bianca aggiunta automaticamente: il retro della pagina ${x.p} resta bianco.`
-: `Sul retro della pagina ${x.p} viene stampata la pagina ${x.back}.`});
-if (i===1) steps.push({t:T-.2, text:`Poi la pagina ${x.back} sul retro della ${x.p}, e così via all'indietro: ogni pagina pari trova il suo foglio.`});
-tl.to(x.tag,'op',T,T+.3,0);
-printSheet(tl,b,x.s,i,T);
-if (x.back!=null) tl.set(x.s.L,'op',T+.62,1);
-tl.to(x.lab,'op',T+1.3,T+1.6,1);
-T += 1.9;
-});
-const top = E('text',{x:108,y:outY(3)-12,class:'t b dark','text-anchor':'middle'},b.labels,'▲ in cima: foglio 1–2');
-tl.init(top,{op:0});
-steps.push({t:T, text:'Fatto! Ogni foglio ha fronte e retro corretti. In cima c\'è il foglio delle pagine 1–2 (vedi la pagina 2), l\'ultimo foglio è in fondo.'});
-tl.to(top,'op',T+.2,T+.6,1); tl.pulse(sh[3].lab,T+.4);
-return {steps, duration:T+2.4};
-}
-
-const players = {
-p1: makePlayer(document.getElementById('pl1'), buildPass1, exLabel),
-flip: makePlayer(document.getElementById('pl2'), buildFlip, exLabel),
-p2: makePlayer(document.getElementById('pl3'), buildPass2, exLabel)
-};
-let exampleEven = null;
-function setExample(even){
-if (exampleEven === even) return;
-exampleEven = even;
-for (const k in players) players[k].rebuild({even});
-}
+/* ================= WIZARD ================= */
+const $=id=>document.getElementById(id);
+const players={1:makePlayer($('pl1'),buildP1,exLabel),2:makePlayer($('pl2'),buildFlip,exLabel),3:makePlayer($('pl3'),buildP2,exLabel)};
+let exEven=null;
+function setExample(even){if(exEven===even)return;exEven=even;for(const k in players)players[k].rebuild({even});}
 setExample(false);
 
-/* =========================================================
-LOGICA APP / PDF
-========================================================= */
-const $ = id => document.getElementById(id);
-const state = { bytes:null, src:null, n:0, name:'documento', mode:'all', from:1, to:1,
-urls:{}, blobs:{}, done:[false,false,false,false], lastRange:null };
-
-function showErr(msg){ const e=$('err'); e.textContent=msg; e.classList.toggle('show',!!msg); }
-function fmtSize(b){ return b>1048576 ? (b/1048576).toFixed(1)+' MB' : Math.max(1,Math.round(b/1024))+' KB'; }
-
-// file input / drop
-const drop = $('drop');
-$('file').addEventListener('change', e=>{ const f=e.target.files[0]; if(f) loadFile(f); e.target.value=''; });
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
-drop.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f) loadFile(f); });
-$('change').addEventListener('click', ()=>$('file').click());
-
-async function waitLib(){
-for (let i=0;i<100 && !window.PDFLib;i++) await new Promise(r=>setTimeout(r,100));
-if (!window.PDFLib) throw new Error('Impossibile caricare la libreria pdf-lib. Controlla la connessione e ricarica la pagina.');
+const S={bytes:null,src:null,n:0,name:'documento',mode:'all',ready:false,urls:{},blobs:{},range:null,screen:0,done:[false,false,false,false]};
+const NEXT=['Avanti: stampa il fronte','Fatto, ho stampato','Fatto, l\'ho reinserito','Ho stampato il retro'];
+function go(i){
+if(i===S.screen)return; const dir=i>S.screen?'in-r':'in-l';
+document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('show','in-r','in-l');});
+const sc=document.querySelector(`[data-screen="${i}"]`); sc.classList.add('show',dir);
+for(const k in players) players[k].stop();
+S.screen=i; scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+if(players[i]) setTimeout(()=>players[i].start(),350);
+updNav();
 }
+function updNav(){
+document.querySelectorAll('.st').forEach((b,i)=>{b.classList.toggle('on',i===S.screen);b.classList.toggle('done',S.done[i]&&i!==S.screen);});
+const nx=$('next'), bk=$('back');
+bk.style.display=S.screen===0?'none':'';
+if(S.screen<4){nx.textContent=NEXT[S.screen];nx.disabled=S.screen===0&&!S.ready;nx.className='btn next '+(S.screen===3?'b-orange':'b-blue');}
+else{const more=S.range&&S.range[1]<S.n;nx.textContent=more?'Blocco successivo':'Nuovo documento';nx.disabled=false;nx.className='btn next b-blue';}
+}
+$('next').onclick=()=>{
+if(S.screen<4){S.done[S.screen]=true;go(S.screen+1);return;}
+const more=S.range&&S.range[1]<S.n;
+if(more){const [a,b]=S.range,size=b-a+1;$('from').value=b+1;$('to').value=Math.min(b+size,S.n);setMode('range');process().then(()=>{S.done=[true,false,false,false];go(1);});}
+else{S.done=[false,false,false,false];go(0);$('file').click();}
+};
+$('back').onclick=()=>go(Math.max(0,S.screen-1));
+document.querySelectorAll('.st').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(i>0&&!S.ready)return;go(i);});
 
-async function loadFile(f){
+/* ================= PDF ================= */
+function showErr(m){$('err').textContent=m;$('err').classList.toggle('show',!!m);}
+function fmtSize(b){return b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';}
+const drop=$('drop');
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)load(f);e.target.value='';});
+['dragenter','dragover'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(v=>drop.addEventListener(v,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)load(f);});
+$('change').onclick=()=>$('file').click();
+async function waitLib(){for(let i=0;i<100&&!window.PDFLib;i++)await new Promise(r=>setTimeout(r,100));
+if(!window.PDFLib)throw new Error('impossibile caricare la libreria pdf-lib. Controlla la connessione e ricarica la pagina.');}
+async function load(f){
 showErr('');
-if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)){ showErr('Il file selezionato non è un PDF.'); return; }
+if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){showErr('Il file scelto non è un PDF.');return;}
 try{
 await waitLib();
-const bytes = new Uint8Array(await f.arrayBuffer());
-let src, encWarn = false;
-try { src = await PDFLib.PDFDocument.load(bytes); }
-catch(err){
-if (/encrypt/i.test(String(err && err.message))){ src = await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true}); encWarn = true; }
-else throw err;
+const bytes=new Uint8Array(await f.arrayBuffer());let src,enc=false;
+try{src=await PDFLib.PDFDocument.load(bytes);}catch(err){if(/encrypt/i.test(String(err&&err.message))){src=await PDFLib.PDFDocument.load(bytes,{ignoreEncryption:true});enc=true;}else throw err;}
+const n=src.getPageCount(); if(!n)throw new Error('il PDF non contiene pagine.');
+Object.assign(S,{bytes,src,n,name:f.name.replace(/\.pdf$/i,'')});
+$('fname').textContent=f.name; $('fmeta').textContent=`${n} ${n===1?'pagina':'pagine'} · ${fmtSize(f.size)}`;
+drop.style.display='none'; $('loaded').style.display='';
+$('from').max=$('to').max=n; $('from').value=1; $('to').value=n;
+setMode('all',true); buildChips();
+if(enc)showErr('Il PDF è protetto: l\'ho aperto ignorando la protezione, il risultato potrebbe non essere corretto.');
+await process();
+}catch(err){console.error(err);showErr('Non riesco a leggere il PDF: '+(err&&err.message?err.message:err));}
 }
-const n = src.getPageCount();
-if (!n) throw new Error('Il PDF non contiene pagine.');
-Object.assign(state,{bytes, src, n, name:f.name.replace(/\.pdf$/i,''), from:1, to:n, mode:'all'});
-state.done = [false,false,false,false];
-$('fname').textContent = f.name;
-$('fmeta').textContent = `${n} ${n===1?'pagina':'pagine'} · ${fmtSize(f.size)}`;
-$('fileinfo').classList.add('show'); drop.style.display='none';
-$('rangeBox').style.display='';
-$('from').max = $('to').max = n; $('from').value = 1; $('to').value = n;
-setMode('all');
-buildChips();
-if (encWarn) showErr('Il PDF è protetto: è stato aperto ignorando la protezione, il risultato potrebbe non essere corretto.');
-await processPDF();
-}catch(err){
-console.error(err);
-showErr('Impossibile leggere il PDF: ' + (err && err.message ? err.message : err));
-}
-}
-
-// mode / range
-function setMode(m){
-state.mode = m;
-$('seg').classList.toggle('r', m==='range');
-$('range').classList.toggle('show', m==='range');
-$('blocks').classList.toggle('show', m==='range' || state.n > 40);
-validate();
-}
-$('seg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setMode(b.dataset.m); });
-['from','to'].forEach(id=>$(id).addEventListener('input', ()=>{ validate(); markChips(); }));
-$('bsize').addEventListener('change', buildChips);
-
-function getRange(){
-if (state.mode==='all') return [1, state.n];
-return [parseInt($('from').value,10), parseInt($('to').value,10)];
-}
+function setMode(m,silent){S.mode=m;$('seg').classList.toggle('r',m==='range');$('range').classList.toggle('show',m==='range');
+$('blocks').classList.toggle('show',m==='range'||S.n>40);markChips();if(!silent)schedule();}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);});
+let tmr=0;function schedule(){clearTimeout(tmr);tmr=setTimeout(process,450);}
+['from','to'].forEach(id=>$(id).addEventListener('input',()=>{markChips();schedule();}));
+$('bsize').addEventListener('change',buildChips);
+function getRange(){return S.mode==='all'?[1,S.n]:[parseInt($('from').value,10),parseInt($('to').value,10)];}
 function validate(){
-const w = $('warn'); const [a,b] = getRange(); let msg = '', ok = true;
-if (!state.n) return false;
-if (!Number.isFinite(a) || !Number.isFinite(b) || a<1 || b>state.n || a>b){
-msg = `Intervallo non valido: scegli pagine tra 1 e ${state.n}, con "Dalla" ≤ "Alla".`; ok = false;
-} else if (state.mode==='range' && a % 2 === 0){
-msg = `L'intervallo inizia con una pagina pari (${a}): verrà stampata sul fronte. Per rispettare l'impaginazione del documento conviene partire da una pagina dispari (es. ${a-1}).`;
-}
-w.textContent = msg; w.classList.toggle('show', !!msg);
-$('go').disabled = !ok;
-return ok;
+const w=$('warn'),[a,b]=getRange();let m='',ok=true;
+if(!Number.isFinite(a)||!Number.isFinite(b)||a<1||b>S.n||a>b){m=`Intervallo non valido: scegli pagine tra 1 e ${S.n}.`;ok=false;}
+else if(S.mode==='range'&&a%2===0)m=`L'intervallo inizia da una pagina pari (${a}), che finirà sul fronte. Per mantenere l'impaginazione conviene partire da una dispari (es. ${a-1}).`;
+w.textContent=m;w.classList.toggle('show',!!m);return ok;
 }
 function buildChips(){
-const box = $('chips'); box.innerHTML='';
-let size = parseInt($('bsize').value,10) || 40;
-size = Math.max(2, size + (size % 2)); $('bsize').value = size;
-for (let s=1; s<=state.n; s+=size){
-const e = Math.min(s+size-1, state.n);
-const c = document.createElement('button');
-c.className='chip'; c.textContent = s===e ? `${s}` : `${s}–${e}`;
-c.dataset.a = s; c.dataset.b = e;
-c.addEventListener('click', ()=>{ $('from').value=s; $('to').value=e; setMode('range'); markChips(); processPDF(); });
-box.appendChild(c);
-}
+const box=$('chips');box.innerHTML='';let size=parseInt($('bsize').value,10)||40;size=Math.max(2,size+(size%2));$('bsize').value=size;
+for(let s=1;s<=S.n;s+=size){const e=Math.min(s+size-1,S.n);const c=document.createElement('button');c.className='chip';
+c.textContent=s===e?`${s}`:`${s}–${e}`;c.dataset.a=s;c.dataset.b=e;
+c.onclick=()=>{$('from').value=s;$('to').value=e;setMode('range');};box.appendChild(c);}
 markChips();
 }
-function markChips(){
-const [a,b] = getRange();
-document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on', state.mode==='range' && +c.dataset.a===a && +c.dataset.b===b));
-}
-$('go').addEventListener('click', processPDF);
+function markChips(){const [a,b]=getRange();document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',S.mode==='range'&&+c.dataset.a===a&&+c.dataset.b===b));}
 
-// core: split & reorder
-async function processPDF(){
-if (!state.src || !validate()) return;
-const btn = $('go'); const old = btn.innerHTML;
-btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Elaborazione…';
-showErr('');
+async function process(){
+if(!S.src)return; clearTimeout(tmr);
+if(!validate()){S.ready=false;updNav();return;}
+$('busy').classList.add('show');$('sum').style.opacity=.4;
 try{
-const [a,b] = getRange();
-const pages = []; for (let p=a; p<=b; p++) pages.push(p);
-const N = pages.length;
-const fronts = pages.filter((_,i)=>i%2===0);                 // 1,3,5…
-const backs = pages.filter((_,i)=>i%2===1).reverse();        // …6,4,2
-const addBlank = N % 2 === 1;
-
-const {PDFDocument} = PDFLib;
-// Passata 1
-const d1 = await PDFDocument.create();
-const c1 = await d1.copyPages(state.src, fronts.map(p=>p-1));
-c1.forEach(pg=>d1.addPage(pg));
-// Passata 2
-const d2 = await PDFDocument.create();
-if (addBlank){
-const lastPg = state.src.getPage(pages[N-1]-1);
-let {width, height} = lastPg.getSize();
-const rot = ((lastPg.getRotation().angle % 360) + 360) % 360;
-if (rot === 90 || rot === 270) [width, height] = [height, width];
-d2.addPage([width, height]);
+const [a,b]=getRange();const pages=[];for(let p=a;p<=b;p++)pages.push(p);
+const N=pages.length, fronts=pages.filter((_,i)=>i%2===0), backs=pages.filter((_,i)=>i%2===1).reverse(), blank=N%2===1;
+const {PDFDocument}=PDFLib;
+const d1=await PDFDocument.create();(await d1.copyPages(S.src,fronts.map(p=>p-1))).forEach(p=>d1.addPage(p));
+const d2=await PDFDocument.create();
+if(blank){const lp=S.src.getPage(pages[N-1]-1);let {width,height}=lp.getSize();const r=((lp.getRotation().angle%360)+360)%360;if(r===90||r===270)[width,height]=[height,width];d2.addPage([width,height]);}
+if(backs.length)(await d2.copyPages(S.src,backs.map(p=>p-1))).forEach(p=>d2.addPage(p));
+const suf=(a===1&&b===S.n)?'':`_p${a}-${b}`;
+out('p1',await d1.save(),`${S.name}${suf}_1_Fronte.pdf`);
+out('p2',await d2.save(),`${S.name}${suf}_2_Retro.pdf`);
+S.range=[a,b]; S.ready=true; summary({a,b,N,fronts,backs,blank}); setExample(N%2===0);
+}catch(err){console.error(err);S.ready=false;showErr('Errore durante l\'elaborazione: '+(err&&err.message?err.message:err));}
+finally{$('busy').classList.remove('show');$('sum').style.opacity=1;updNav();markChips();}
 }
-if (backs.length){
-const c2 = await d2.copyPages(state.src, backs.map(p=>p-1));
-c2.forEach(pg=>d2.addPage(pg));
+function out(k,bytes,name){
+if(S.urls[k])URL.revokeObjectURL(S.urls[k]);
+const blob=new Blob([bytes],{type:'application/pdf'}),url=URL.createObjectURL(blob);S.urls[k]=url;S.blobs[k]={blob,name};
+const o=$(k+'open'),d=$(k+'dl'),sh=$(k+'share');
+o.href=url;o.classList.remove('dis');d.href=url;d.setAttribute('download',name);d.classList.remove('dis');
+let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],name,{type:'application/pdf'})]}));}catch(e){}
+sh.style.display=can?'':'none';sh.classList.toggle('dis',!can);$(k+'row').style.gridTemplateColumns=can?'1fr 1fr':'1fr';
 }
-const suffix = (a===1 && b===state.n) ? '' : `_p${a}-${b}`;
-await setOutput('p1', await d1.save(), `${state.name}${suffix}_Passata1_Fronte.pdf`);
-await setOutput('p2', await d2.save(), `${state.name}${suffix}_Passata2_Retro.pdf`);
-
-state.lastRange = [a,b];
-renderSummary({a,b,N,fronts,backs,addBlank});
-setExample(N % 2 === 0);
-state.done = [true,false,false,false];
-updateProgress();
-markChips();
-}catch(err){
-console.error(err);
-showErr('Errore durante l\'elaborazione: ' + (err && err.message ? err.message : err));
-}finally{
-btn.innerHTML = old; validate();
+['p1','p2'].forEach(k=>$(k+'share').onclick=async()=>{const o=S.blobs[k];if(!o)return;
+try{await navigator.share({files:[new File([o.blob],o.name,{type:'application/pdf'})],title:o.name});}catch(e){}});
+function list(a){if(!a.length)return '—';return a.length<=6?a.join(', '):`${a.slice(0,3).join(', ')} … ${a.slice(-2).join(', ')}`;}
+function summary(r){
+const sheets=Math.ceil(r.N/2),p2n=r.backs.length+(r.blank?1:0);
+$('stSheets').textContent=sheets;$('stPages').textContent=r.N;
+$('slP1').textContent=`${r.fronts.length} pag. · ${list(r.fronts)}`;
+$('slP2').textContent=`${p2n} pag. · ${(r.blank?'bianca, ':'')+list(r.backs)}`;
+const bn=$('blankNote');
+if(r.blank&&r.N>1){bn.textContent=`Le pagine sono dispari: il retro inizia con una pagina bianca, che finisce dietro l'ultimo foglio (pagina ${r.b}). Così tutto resta allineato.`;bn.classList.add('show');}
+else bn.classList.remove('show');
+$('p1sheets').textContent=`${sheets} ${sheets===1?'foglio':'fogli'}`;
+$('p1pages').textContent=`${r.fronts.length} pag.`;
+$('p2pages').textContent=`${p2n} pag.`;
+$('p1lead').textContent=`Ti servono ${sheets} ${sheets===1?'foglio':'fogli'} di carta. Caricali e stampa il primo PDF.`;
+const pn=$('p2note');
+if(r.N===1){pn.textContent='Hai una sola pagina: il retro non serve.';pn.classList.add('show');['p2open','p2dl','p2share'].forEach(i=>$(i).classList.add('dis'));}
+else if(r.blank){pn.textContent='La prima pagina di questo PDF è bianca: è voluto, serve a tenere allineati i fogli.';pn.classList.add('show');}
+else pn.classList.remove('show');
+const more=r.b<S.n&&S.mode==='range', dn=$('doneNext');
+dn.textContent=more?`Hai stampato le pagine ${r.a}–${r.b} di ${S.n}. Tocca "Blocco successivo" per continuare.`:'';dn.classList.toggle('show',more);
 }
-}
-
-function setOutput(key, bytes, filename){
-if (state.urls[key]) URL.revokeObjectURL(state.urls[key]);
-const blob = new Blob([bytes], {type:'application/pdf'});
-const url = URL.createObjectURL(blob);
-state.urls[key] = url; state.blobs[key] = {blob, filename};
-const open = $(key+'open'), dl = $(key+'dl'), sh = $(key+'share');
-open.href = url; open.classList.remove('dis');
-dl.href = url; dl.setAttribute('download', filename); dl.classList.remove('dis');
-const canShare = !!(navigator.canShare && window.File && navigator.canShare({files:[new File([blob], filename, {type:'application/pdf'})]}));
-sh.style.display = canShare ? '' : 'none';
-sh.classList.toggle('dis', !canShare);
-sh.parentElement.classList.toggle('two', canShare);
-}
-['p1','p2'].forEach(k=>{
-$(k+'share').addEventListener('click', async ()=>{
-const o = state.blobs[k]; if(!o) return;
-try{ await navigator.share({files:[new File([o.blob], o.filename, {type:'application/pdf'})], title:o.filename}); }
-catch(e){ /* annullato dall'utente */ }
-});
-});
-
-function listPages(arr){
-if (!arr.length) return '—';
-if (arr.length <= 6) return arr.join(', ');
-return `${arr.slice(0,3).join(', ')} … ${arr.slice(-2).join(', ')}`;
-}
-function renderSummary(r){
-$('sumEmpty').style.display='none'; $('sumBody').style.display='';
-const sheets = Math.ceil(r.N/2);
-$('stSheets').textContent = sheets;
-$('stPages').textContent = r.N;
-$('stP1').textContent = r.fronts.length;
-$('stP2').textContent = r.backs.length + (r.addBlank?1:0);
-$('slRange').textContent = (r.a===1 && r.b===state.n) ? `tutto (1–${r.b})` : `${r.a}–${r.b} di ${state.n}`;
-$('slP1').textContent = listPages(r.fronts);
-$('slP2').textContent = (r.addBlank ? 'bianca, ' : '') + listPages(r.backs);
-$('slBlank').textContent = r.addBlank ? 'Sì, all\'inizio della Passata 2' : 'No (pagine pari)';
-$('p1pill').textContent = `${r.fronts.length} pag.`;
-$('p2pill').textContent = `${r.backs.length + (r.addBlank?1:0)} pag.`;
-const note = $('p2note');
-if (r.N === 1){
-note.textContent = 'Hai selezionato una sola pagina: la Passata 2 non serve (conterrebbe solo una pagina bianca).';
-note.classList.add('show');
-['p2open','p2dl','p2share'].forEach(id=>$(id).classList.add('dis'));
-} else if (r.addBlank){
-note.textContent = `Le pagine sono dispari (${r.N}): la Passata 2 inizia con una pagina bianca, che finisce sul retro dell'ultimo foglio (pagina ${r.b}). Così tutte le altre pagine restano allineate.`;
-note.classList.add('show');
-} else { note.classList.remove('show'); }
-const more = r.b < state.n && state.mode==='range';
-$('nextBlock').style.display = more ? '' : 'none';
-}
-
-// next block
-$('nextBlock').addEventListener('click', ()=>{
-if (!state.lastRange) return;
-const [a,b] = state.lastRange; const size = b-a+1;
-const s = b+1, e = Math.min(b+size, state.n);
-$('from').value = s; $('to').value = e; setMode('range'); markChips();
-processPDF().then(()=>$('card-p1').scrollIntoView({behavior:'smooth',block:'start'}));
-});
-
-// progress
-document.querySelectorAll('.donebtn').forEach(b=>{
-b.addEventListener('click', ()=>{
-const i = +b.dataset.done;
-state.done[i] = !state.done[i];
-updateProgress();
-if (state.done[i]){
-const nextId = ['card-p1','card-flip','card-p2',null][i];
-if (nextId) $(nextId).scrollIntoView({behavior:'smooth',block:'start'});
-}
-});
-});
-function updateProgress(){
-const segs = document.querySelectorAll('.seg');
-const cur = state.done.indexOf(false);
-segs.forEach((s,i)=>{ s.classList.toggle('done', state.done[i]); s.classList.toggle('cur', i===cur && state.done[0]); });
-document.querySelectorAll('.donebtn').forEach(b=>b.classList.toggle('on', state.done[+b.dataset.done]));
-}
-document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click', ()=>$(s.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})));
-updateProgress();
+updNav();
 </script>
 </body>
 </html>
