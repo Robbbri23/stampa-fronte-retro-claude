@@ -316,7 +316,7 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <div class="msg info" id="p2note" style="margin-top:0;margin-bottom:12px"></div>
 <ul class="todo">
 <li><span class="n">1</span><span>Controlla: <b>lato bianco verso di te</b>, intestazione in basso.</span></li>
-<li><span class="n">2</span><span>Stampa il PDF del retro (<b id="p2pages">pagine pari</b>), solo fronte, stesse impostazioni di prima.</span></li>
+<li><span class="n">2</span><span>Stampa il PDF del retro (<b id="p2pages">pagine pari</b>), solo fronte, con le <b>stesse impostazioni</b> della prima stampa (non cambiare l'ordine delle pagine).</span></li>
 </ul>
 <div class="row2 one" style="margin-top:12px"><a class="btn b-orange dis" id="p2open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Apri per Stampare</a></div>
 <div class="row2" id="p2row"><a class="btn b-soft dis" id="p2dl">Scarica PDF</a><button class="btn b-soft dis" id="p2share">Condividi</button></div>
@@ -333,7 +333,7 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <div class="card">
 <ul class="tips">
 <li>Ogni foglio ha la pagina dispari davanti e la pari dietro.</li>
-<li>Il mazzo esce con l'ultimo foglio in cima: <b>capovolgilo</b> e avrai la pagina 1 sopra, con tutte le pagine in ordine.</li>
+<li>In cima c'è il foglio <b>1–2</b> (si vede la pagina 2), sotto il 3–4 e così via: i fogli sono già in ordine.</li>
 <li>Se qualcosa non torna, rifai la prova con 3–4 pagine e ricontrolla il passo 3.</li>
 </ul>
 </div>
@@ -479,7 +479,7 @@ const outY=i=>H/2-27-i*3.5, OUTZ=150;
 function pick(tl,s,T,i,rxOut){
 tl.to(s,'y',T,T+.75,trayY(0)+110,'in');
 tl.to(s,'op',T+.4,T+.72,0,'lin');
-tl.set(s,'rx',T+.75,rxOut);tl.set(s,'z',T+.75,0);tl.set(s,'y',T+.75,outY(i));
+tl.set(s,'rx',T+.75,rxOut);if(!tl.k(s,'ry').length)tl.set(s,'ry',0,0);tl.set(s,'ry',T+.75,180);tl.set(s,'z',T+.75,0);tl.set(s,'y',T+.75,outY(i));
 tl.to(s,'z',T+.85,T+1.75,OUTZ,'out');
 tl.to(s,'op',T+.85,T+1.05,1,'lin');
 }
@@ -490,23 +490,23 @@ const exLabel=o=>`ESEMPIO · ${example(o).n} PAGINE · 4 FOGLI`;
 /* ---------- Scena Passata 1 ---------- */
 function buildP1(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
-const sh=ex.odds.map((p,k)=>{const s=sheet(b.sheets,{front:ex.odds[3-k]});
+const sh=ex.odds.map((p,k)=>{const s=sheet(b.sheets,{front:p});
 tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:LEAN,op:0}); tl.init(s.pf,{op:0});
 tl.to(s,'y',.25+k*.12,1.15+k*.12,trayY(k),'out'); tl.to(s,'op',.25+k*.12,.6+k*.12,1,'lin'); return s;});
 const tTray=bb(b.tags,'<span class="tag blue">Vassoio posteriore</span>'); tl.init(tTray,{x:60,y:13,op:0});
 tl.to(tTray,'op',.9,1.2,1,'lin');
 const steps=[{t:0,text:'Metti i fogli bianchi in verticale nel vassoio posteriore.'}];
 let T=2.2;
-steps.push({t:1.9,text:'La stampante prende il foglio davanti, uno alla volta, e stampa la pagina 1 sul lato rivolto verso di te.'});
+steps.push({t:1.9,text:'La stampante prende il foglio davanti e stampa sul lato rivolto verso di te. Parte dalla fine: la prima a uscire è la pagina 7.'});
 tl.to(tTray,'op',1.9,2.1,0,'lin');
 sh.slice().reverse().forEach((s,i)=>{
 if(i===1)steps.push({t:T-.2,text:'Ogni foglio esce davanti, stampato verso l\'alto, e si appoggia sopra il precedente.'});
-if(i===3)steps.push({t:T-.2,text:`L'ultima pagina dispari (${ex.odds[3]}) esce per ultima e finisce in cima.`});
+if(i===3)steps.push({t:T-.2,text:`La pagina ${ex.odds[0]} esce per ultima e finisce in cima.`});
 pick(tl,s,T,i,90); tl.set(s.pf,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-const top=bb(b.tags,`<span class="tag blue">In cima: pag. ${ex.odds[3]}</span>`); tl.init(top,{x:32,y:68,op:0});
-const bot=bb(b.tags,`<span class="tag sm">In fondo: pag. ${ex.odds[0]}</span>`); tl.init(bot,{x:30,y:93,op:0});
-steps.push({t:T,text:`Risultato: lato stampato verso l'alto, pagina ${ex.odds[0]} in fondo e ${ex.odds[3]} in cima. Non mischiare i fogli!`});
+const top=bb(b.tags,`<span class="tag blue">In cima: pag. ${ex.odds[0]}</span>`); tl.init(top,{x:32,y:68,op:0});
+const bot=bb(b.tags,`<span class="tag sm">In fondo: pag. ${ex.odds[3]}</span>`); tl.init(bot,{x:30,y:93,op:0});
+steps.push({t:T,text:`Risultato: pagina ${ex.odds[0]} in cima, stampata verso l'alto, intestazione verso di te. Non mischiare i fogli!`});
 tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back'); tl.to(bot,'op',T+.5,T+.8,1,'lin');
 return {steps,duration:T+2.6};
 }
@@ -515,19 +515,19 @@ return {steps,duration:T+2.6};
 function buildFlip(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
 const stack=el('o',b.sheets);
-// foglio 1 in basso (z=0) ... ultima dispari in cima (z maggiore)
-ex.odds.forEach((p,j)=>{const s=sheet(stack,{front:p,marks:j===0||j===3});s.style.transform=`translateZ(${j*3.5}px)`;s.pf.style.opacity=1;});
-tl.init(stack,{x:0,y:outY(0),z:OUTZ,rx:90});
+// ultima dispari in basso (z=0) ... pagina 1 in cima (z maggiore)
+ex.odds.forEach((p,j)=>{const s=sheet(stack,{front:ex.odds[3-j],marks:j===0||j===3});s.style.transform=`translateZ(${j*3.5}px)`;s.pf.style.opacity=1;});
+tl.init(stack,{x:0,y:outY(0),z:OUTZ,rx:90,ry:180});
 const hand=bb(b.tags,'<span class="hand">✋</span>'); tl.init(hand,{x:88,y:98,op:0});
 const arr=bb(b.tags,`<svg width="70" height="130" viewBox="0 0 150 250" style="overflow:visible"><path d="M18 222 C 130 210, 130 40, 18 28" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/><path d="M40 10 L14 28 L40 46" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 tl.init(arr,{x:56,y:42,op:0});
 const lab=bb(b.tags,'<span class="tag green">Bordo inferiore ↑</span>'); tl.init(lab,{x:33,y:76,op:0});
 const nr=bb(b.tags,'<span class="tag red">✕ Non ruotare a destra/sinistra</span>'); tl.init(nr,{x:50,y:12,op:0});
 const ok=bb(b.tags,'<span class="tag">Lato bianco verso di te</span>'); tl.init(ok,{x:44,y:16,op:0});
-const steps=[{t:0,text:`Fine della Passata 1: il mazzo è nel vassoio d'uscita con la pagina ${ex.odds[3]} in cima.`}];
+const steps=[{t:0,text:`Fine della Passata 1: il mazzo è nel vassoio d'uscita con la pagina ${ex.odds[0]} in cima e l'intestazione verso di te.`}];
 steps.push({t:1.4,text:'Prendi tutto il mazzo e tienilo davanti a te: testo leggibile, intestazione in alto.'});
 tl.move(hand,1.5,2.2,{x:52,y:84,op:1});
-tl.move(stack,2.3,3.6,{y:-150,z:175,rx:0});
+tl.move(stack,2.3,3.6,{y:-150,z:175,rx:0,ry:0});
 tl.move(hand,2.3,3.6,{x:50,y:58});
 steps.push({t:4.3,text:'Ribaltalo in verticale: il bordo inferiore (verde) sale verso l\'alto e passa dietro.'});
 tl.to(hand,'op',4.3,4.6,0,'lin');
@@ -549,7 +549,7 @@ return {steps,duration:13.6};
 const sh0p=o=>o[0].p;
 function buildP2(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
-const order=ex.odds.map((p,i)=>({p,back:ex.backs[i]})).reverse(); // k=0: ultima dispari (più indietro)
+const order=ex.odds.map((p,i)=>({p,back:ex.backs[i]})); // k=0: pagina 1 (più indietro), k=3: ultima dispari (davanti)
 const sh=order.map((x,k)=>{const s=sheet(b.sheets,{front:x.p,back:x.back}); s.pf.style.opacity=1;
 tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:-180+LEAN,op:0}); if(s.pb)tl.init(s.pb,{op:0});
 tl.to(s,'y',.2+k*.1,1.1+k*.1,trayY(k),'out'); tl.to(s,'op',.2+k*.1,.55+k*.1,1,'lin');
@@ -565,12 +565,11 @@ let T=3.6;
 sh.slice().reverse().forEach((x,i)=>{
 if(i===0)steps.push({t:T-.2,text:x.back==='blank'?`Sul retro della pagina ${x.p} va la pagina bianca aggiunta: così tutto resta allineato.`:`Sul retro della pagina ${x.p} viene stampata la pagina ${x.back}.`});
 if(i===1)steps.push({t:T-.2,text:`Poi la ${x.back} dietro la ${x.p}, e così via: ogni pagina pari trova il suo foglio.`});
-if(i===3&&x.back==='blank')steps.push({t:T-.2,text:`L'ultimo foglio (pagina ${x.p}) riceve la pagina bianca aggiunta: così tutto resta allineato.`});
 if(x.tag)tl.to(x.tag,'op',T,T+.3,0,'lin');
 pick(tl,x.s,T,i,-90); if(x.s.pb)tl.set(x.s.pb,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-const top=bb(b.tags,'<span class="tag green">✓ Ora capovolgi il mazzo</span>'); tl.init(top,{x:32,y:68,op:0});
-steps.push({t:T,text:'Fatto! Ogni foglio ha la dispari davanti e la pari dietro. Capovolgi il mazzo: la pagina 1 sarà sopra.'});
+const top=bb(b.tags,'<span class="tag green">✓ In cima: foglio 1–2</span>'); tl.init(top,{x:32,y:68,op:0});
+steps.push({t:T,text:'Fatto! Ogni foglio ha la dispari davanti e la pari dietro. In cima c\'è il foglio 1–2.'});
 tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back');
 return {steps,duration:T+2.6};
 }
