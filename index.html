@@ -333,7 +333,7 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <div class="card">
 <ul class="tips">
 <li>Ogni foglio ha la pagina dispari davanti e la pari dietro.</li>
-<li>In cima al mazzo c'è il foglio <b>1–2</b> (vedi la pagina 2); l'ultimo foglio è in fondo.</li>
+<li>Il mazzo esce con l'ultimo foglio in cima: <b>capovolgilo</b> e avrai la pagina 1 sopra, con tutte le pagine in ordine.</li>
 <li>Se qualcosa non torna, rifai la prova con 3–4 pagine e ricontrolla il passo 3.</li>
 </ul>
 </div>
@@ -490,16 +490,16 @@ const exLabel=o=>`ESEMPIO · ${example(o).n} PAGINE · 4 FOGLI`;
 /* ---------- Scena Passata 1 ---------- */
 function buildP1(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
-const sh=ex.odds.map((p,k)=>{const s=sheet(b.sheets,{front:p});
+const sh=ex.odds.map((p,k)=>{const s=sheet(b.sheets,{front:ex.odds[3-k]});
 tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:LEAN,op:0}); tl.init(s.pf,{op:0});
 tl.to(s,'y',.25+k*.12,1.15+k*.12,trayY(k),'out'); tl.to(s,'op',.25+k*.12,.6+k*.12,1,'lin'); return s;});
 const tTray=bb(b.tags,'<span class="tag blue">Vassoio posteriore</span>'); tl.init(tTray,{x:60,y:13,op:0});
 tl.to(tTray,'op',.9,1.2,1,'lin');
 const steps=[{t:0,text:'Metti i fogli bianchi in verticale nel vassoio posteriore.'}];
 let T=2.2;
-steps.push({t:1.9,text:'La stampante prende un foglio alla volta e stampa la pagina 1 sul lato rivolto verso di te.'});
+steps.push({t:1.9,text:'La stampante prende il foglio davanti, uno alla volta, e stampa la pagina 1 sul lato rivolto verso di te.'});
 tl.to(tTray,'op',1.9,2.1,0,'lin');
-sh.forEach((s,i)=>{
+sh.slice().reverse().forEach((s,i)=>{
 if(i===1)steps.push({t:T-.2,text:'Ogni foglio esce davanti, stampato verso l\'alto, e si appoggia sopra il precedente.'});
 if(i===3)steps.push({t:T-.2,text:`L'ultima pagina dispari (${ex.odds[3]}) esce per ultima e finisce in cima.`});
 pick(tl,s,T,i,90); tl.set(s.pf,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
@@ -554,22 +554,23 @@ const sh=order.map((x,k)=>{const s=sheet(b.sheets,{front:x.p,back:x.back}); s.pf
 tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:-180+LEAN,op:0}); if(s.pb)tl.init(s.pb,{op:0});
 tl.to(s,'y',.2+k*.1,1.1+k*.1,trayY(k),'out'); tl.to(s,'op',.2+k*.1,.55+k*.1,1,'lin');
 return {s,...x};});
-const tag=bb(b.tags,`<span class="tag blue">Pag. ${sh0p(order)} (dietro): presa per prima</span>`); tl.init(tag,{x:55,y:12,op:0});
-sh.forEach(x=>x.tag=null); sh[0].tag=tag;
+const tag=bb(b.tags,`<span class="tag blue">Pag. ${order[3].p} (davanti): presa per prima</span>`); tl.init(tag,{x:46,y:20,op:0});
+sh.forEach(x=>x.tag=null); sh[3].tag=tag;
 const hint=bb(b.tags,'<span class="tag">Lato bianco verso di te</span>'); tl.init(hint,{x:34,y:34,op:0});
 tl.to(hint,'op',1.3,1.6,1,'lin');
 const steps=[{t:0,text:'Il mazzo è nel vassoio posteriore: lato bianco verso di te, lato già stampato verso il muro.'}];
-steps.push({t:2.3,text:`Il foglio della pagina ${sh[0].p}, il più indietro, viene preso per primo.`});
+steps.push({t:2.3,text:`Il foglio della pagina ${sh[3].p}, quello davanti, viene preso per primo.`});
 tl.to(tag,'op',2.3,2.6,1,'lin'); tl.pulse(tag,2.7); tl.to(hint,'op',2.3,2.6,0,'lin');
 let T=3.6;
-sh.forEach((x,i)=>{
+sh.slice().reverse().forEach((x,i)=>{
 if(i===0)steps.push({t:T-.2,text:x.back==='blank'?`Sul retro della pagina ${x.p} va la pagina bianca aggiunta: così tutto resta allineato.`:`Sul retro della pagina ${x.p} viene stampata la pagina ${x.back}.`});
 if(i===1)steps.push({t:T-.2,text:`Poi la ${x.back} dietro la ${x.p}, e così via: ogni pagina pari trova il suo foglio.`});
+if(i===3&&x.back==='blank')steps.push({t:T-.2,text:`L'ultimo foglio (pagina ${x.p}) riceve la pagina bianca aggiunta: così tutto resta allineato.`});
 if(x.tag)tl.to(x.tag,'op',T,T+.3,0,'lin');
 pick(tl,x.s,T,i,-90); if(x.s.pb)tl.set(x.s.pb,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-const top=bb(b.tags,'<span class="tag green">✓ In cima: foglio 1–2</span>'); tl.init(top,{x:32,y:68,op:0});
-steps.push({t:T,text:'Fatto! Ogni foglio ha la dispari davanti e la pari dietro. In cima c\'è il foglio 1–2.'});
+const top=bb(b.tags,'<span class="tag green">✓ Ora capovolgi il mazzo</span>'); tl.init(top,{x:32,y:68,op:0});
+steps.push({t:T,text:'Fatto! Ogni foglio ha la dispari davanti e la pari dietro. Capovolgi il mazzo: la pagina 1 sarà sopra.'});
 tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back');
 return {steps,duration:T+2.6};
 }
@@ -664,12 +665,12 @@ if(!validate()){S.ready=false;updNav();return;}
 $('busy').classList.add('show');$('sum').style.opacity=.4;
 try{
 const [a,b]=getRange();const pages=[];for(let p=a;p<=b;p++)pages.push(p);
-const N=pages.length, fronts=pages.filter((_,i)=>i%2===0), backs=pages.filter((_,i)=>i%2===1).reverse(), blank=N%2===1;
+const N=pages.length, fronts=pages.filter((_,i)=>i%2===0), backs=pages.filter((_,i)=>i%2===1), blank=N%2===1;
 const {PDFDocument}=PDFLib;
 const d1=await PDFDocument.create();(await d1.copyPages(S.src,fronts.map(p=>p-1))).forEach(p=>d1.addPage(p));
 const d2=await PDFDocument.create();
-if(blank){const lp=S.src.getPage(pages[N-1]-1);let {width,height}=lp.getSize();const r=((lp.getRotation().angle%360)+360)%360;if(r===90||r===270)[width,height]=[height,width];d2.addPage([width,height]);}
 if(backs.length)(await d2.copyPages(S.src,backs.map(p=>p-1))).forEach(p=>d2.addPage(p));
+if(blank){const lp=S.src.getPage(pages[N-1]-1);let {width,height}=lp.getSize();const r=((lp.getRotation().angle%360)+360)%360;if(r===90||r===270)[width,height]=[height,width];d2.addPage([width,height]);}
 const suf=(a===1&&b===S.n)?'':`_p${a}-${b}`;
 out('p1',await d1.save(),`${S.name}${suf}_1_Fronte.pdf`);
 out('p2',await d2.save(),`${S.name}${suf}_2_Retro.pdf`);
@@ -692,9 +693,9 @@ function summary(r){
 const sheets=Math.ceil(r.N/2),p2n=r.backs.length+(r.blank?1:0);
 $('stSheets').textContent=sheets;$('stPages').textContent=r.N;
 $('slP1').textContent=`${r.fronts.length} pag. · ${list(r.fronts)}`;
-$('slP2').textContent=`${p2n} pag. · ${(r.blank?'bianca, ':'')+list(r.backs)}`;
+$('slP2').textContent=`${p2n} pag. · ${list(r.backs)+(r.blank?', bianca':'')}`;
 const bn=$('blankNote');
-if(r.blank&&r.N>1){bn.textContent=`Le pagine sono dispari: il retro inizia con una pagina bianca, che finisce dietro l'ultimo foglio (pagina ${r.b}). Così tutto resta allineato.`;bn.classList.add('show');}
+if(r.blank&&r.N>1){bn.textContent=`Le pagine sono dispari: il retro finisce con una pagina bianca, che va dietro l'ultimo foglio (pagina ${r.b}). Così tutto resta allineato.`;bn.classList.add('show');}
 else bn.classList.remove('show');
 $('p1sheets').textContent=`${sheets} ${sheets===1?'foglio':'fogli'}`;
 $('p1pages').textContent=`${r.fronts.length} pag.`;
@@ -702,7 +703,7 @@ $('p2pages').textContent=`${p2n} pag.`;
 $('p1lead').textContent=`Ti servono ${sheets} ${sheets===1?'foglio':'fogli'} di carta. Caricali e stampa il primo PDF.`;
 const pn=$('p2note');
 if(r.N===1){pn.textContent='Hai una sola pagina: il retro non serve.';pn.classList.add('show');['p2open','p2dl','p2share'].forEach(i=>$(i).classList.add('dis'));}
-else if(r.blank){pn.textContent='La prima pagina di questo PDF è bianca: è voluto, serve a tenere allineati i fogli.';pn.classList.add('show');}
+else if(r.blank){pn.textContent='L\'ultima pagina di questo PDF è bianca: è voluto, va dietro l\'ultimo foglio.';pn.classList.add('show');}
 else pn.classList.remove('show');
 const more=r.b<S.n&&S.mode==='range', dn=$('doneNext');
 dn.textContent=more?`Hai stampato le pagine ${r.a}–${r.b} di ${S.n}. Tocca "Blocco successivo" per continuare.`:'';dn.classList.toggle('show',more);
