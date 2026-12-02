@@ -214,9 +214,9 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tutto in locale</span></div>
 <nav class="steps" id="steps">
 <button class="st" data-s="0"><i></i><em>1 · PDF</em></button>
-<button class="st" data-s="1"><i></i><em>2 · Fronte</em></button>
+<button class="st" data-s="1"><i></i><em>2 · Pari</em></button>
 <button class="st" data-s="2"><i></i><em>3 · Capovolgi</em></button>
-<button class="st" data-s="3"><i></i><em>4 · Retro</em></button>
+<button class="st" data-s="3"><i></i><em>4 · Dispari</em></button>
 </nav>
 </div>
 </header>
@@ -227,7 +227,7 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <section class="screen show" data-screen="0">
 <div class="kicker k1">Passo 1 di 4</div>
 <h1>Scegli il PDF</h1>
-<p class="lead">Lo divido in due file: uno per il fronte, uno per il retro. Il file resta sul tuo dispositivo.</p>
+<p class="lead">Lo divido in due file: prima le pagine pari, poi le dispari. Alla fine la pagina 1 sarà in cima, pronta da spillare. Il file resta sul tuo dispositivo.</p>
 
 <label class="drop" id="drop">
 <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9 14 3-3 3 3"/></svg></div>
@@ -263,8 +263,8 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <div class="stat"><b id="stPages">0</b><span>pagine</span></div>
 </div>
 <ul class="rows">
-<li><span>Fronte</span><span id="slP1">—</span></li>
-<li><span>Retro</span><span id="slP2">—</span></li>
+<li><span>1ª stampa (pari)</span><span id="slP1">—</span></li>
+<li><span>2ª stampa (dispari)</span><span id="slP2">—</span></li>
 </ul>
 <div class="msg info" id="blankNote"></div>
 </div>
@@ -276,13 +276,13 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <!-- 1 · FRONTE -->
 <section class="screen" data-screen="1">
 <div class="kicker k1">Passo 2 di 4</div>
-<h1>Stampa il fronte</h1>
+<h1>Stampa le pagine pari</h1>
 <p class="lead" id="p1lead">Carica i fogli bianchi e stampa il primo PDF.</p>
 <div class="player" id="pl1"></div>
 <div class="card">
 <ul class="todo">
 <li><span class="n">1</span><span>Metti <b id="p1sheets">i fogli</b> bianchi nel <b>vassoio posteriore</b>.</span></li>
-<li><span class="n">2</span><span>Stampa il PDF del fronte (<b id="p1pages">pagine dispari</b>), solo fronte.</span></li>
+<li><span class="n">2</span><span>Stampa il primo PDF (<b id="p1pages">pagine pari</b>), solo fronte.</span></li>
 <li><span class="n">3</span><span>Lascia i fogli nel vassoio d'uscita, <b>senza mischiarli</b>.</span></li>
 </ul>
 <div class="row2 one" style="margin-top:12px"><a class="btn b-blue dis" id="p1open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Apri per Stampare</a></div>
@@ -309,14 +309,14 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <!-- 3 · RETRO -->
 <section class="screen" data-screen="3">
 <div class="kicker k3">Passo 4 di 4</div>
-<h1>Stampa il retro</h1>
+<h1>Stampa le pagine dispari</h1>
 <p class="lead">Lato bianco verso di te: ora stampa il secondo PDF.</p>
 <div class="player" id="pl3"></div>
 <div class="card">
 <div class="msg info" id="p2note" style="margin-top:0;margin-bottom:12px"></div>
 <ul class="todo">
 <li><span class="n">1</span><span>Controlla: <b>lato bianco verso di te</b>, intestazione in basso.</span></li>
-<li><span class="n">2</span><span>Stampa il PDF del retro (<b id="p2pages">pagine pari</b>), solo fronte, con le <b>stesse impostazioni</b> della prima stampa (non cambiare l'ordine delle pagine).</span></li>
+<li><span class="n">2</span><span>Stampa il secondo PDF (<b id="p2pages">pagine dispari</b>), solo fronte, con le <b>stesse impostazioni</b> della prima stampa (non cambiare l'ordine delle pagine).</span></li>
 </ul>
 <div class="row2 one" style="margin-top:12px"><a class="btn b-orange dis" id="p2open" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Apri per Stampare</a></div>
 <div class="row2" id="p2row"><a class="btn b-soft dis" id="p2dl">Scarica PDF</a><button class="btn b-soft dis" id="p2share">Condividi</button></div>
@@ -333,7 +333,7 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 6px}
 <div class="card">
 <ul class="tips">
 <li>Ogni foglio ha la pagina dispari davanti e la pari dietro.</li>
-<li>In cima c'è il foglio <b>1–2</b> (si vede la pagina 2), sotto il 3–4 e così via: i fogli sono già in ordine.</li>
+<li>La <b>pagina 1</b> è in cima, rivolta verso l'alto, e sotto ci sono tutti gli altri fogli in ordine: puoi spillare o rilegare subito.</li>
 <li>Se qualcosa non torna, rifai la prova con 3–4 pagine e ricontrolla il passo 3.</li>
 </ul>
 </div>
@@ -455,6 +455,7 @@ const sheets=el('o',world), tags=world._ov;
 return {sheets,tags,led:p.led};
 }
 function printLayer(n,even){
+even=typeof n==='number'&&n%2===0;
 if(n==='blank') return '<div class="pp bl"><span>Pagina bianca<br>aggiunta</span></div>';
 return `<div class="pp${even?' ev':''}"><div class="hd">INTESTAZIONE</div><div class="ln"></div><div class="ln" style="margin-right:40px"></div><div class="num">${n}</div><div class="ln"></div><div class="ln" style="margin-right:60px"></div><div class="ft">pagina ${n}</div></div>`;
 }
@@ -484,30 +485,33 @@ tl.to(s,'z',T+.85,T+1.75,OUTZ,'out');
 tl.to(s,'op',T+.85,T+1.05,1,'lin');
 }
 function ledBlink(tl,led,T){tl.to(led,'op',T+.5,T+.65,1,'lin');tl.to(led,'op',T+1.5,T+1.7,0,'lin');}
-function example(o){return o&&o.even?{n:8,odds:[1,3,5,7],backs:[2,4,6,8]}:{n:7,odds:[1,3,5,7],backs:[2,4,6,'blank']};}
+/* Esempio. La stampante parte dall'ultima pagina del PDF:
+   pr1 = ordine reale di uscita della 1ª stampa (pari), pr2 = della 2ª (dispari). */
+function example(o){return o&&o.even?{n:8,pr1:[8,6,4,2],pr2:[7,5,3,1]}:{n:7,pr1:['blank',6,4,2],pr2:[7,5,3,1]};}
 const exLabel=o=>`ESEMPIO · ${example(o).n} PAGINE · 4 FOGLI`;
+const nm=p=>p==='blank'?'la pagina bianca aggiunta':'la pagina '+p;
 
-/* ---------- Scena Passata 1 ---------- */
+/* ---------- Scena 1ª stampa (pagine pari) ---------- */
 function buildP1(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
-const sh=ex.odds.map((p,k)=>{const s=sheet(b.sheets,{front:p});
+// k=0 foglio più indietro ... k=3 davanti (preso per primo)
+const sh=[0,1,2,3].map(k=>{const s=sheet(b.sheets,{front:ex.pr1[3-k]});
 tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:LEAN,op:0}); tl.init(s.pf,{op:0});
 tl.to(s,'y',.25+k*.12,1.15+k*.12,trayY(k),'out'); tl.to(s,'op',.25+k*.12,.6+k*.12,1,'lin'); return s;});
 const tTray=bb(b.tags,'<span class="tag blue">Vassoio posteriore</span>'); tl.init(tTray,{x:60,y:13,op:0});
 tl.to(tTray,'op',.9,1.2,1,'lin');
 const steps=[{t:0,text:'Metti i fogli bianchi in verticale nel vassoio posteriore.'}];
 let T=2.2;
-steps.push({t:1.9,text:'La stampante prende il foglio davanti e stampa sul lato rivolto verso di te. Parte dalla fine: la prima a uscire è la pagina 7.'});
+steps.push({t:1.9,text:`Prima si stampano le pagine pari. La stampante prende il foglio davanti e parte dalla fine: esce per prima ${nm(ex.pr1[0])}.`});
 tl.to(tTray,'op',1.9,2.1,0,'lin');
 sh.slice().reverse().forEach((s,i)=>{
 if(i===1)steps.push({t:T-.2,text:'Ogni foglio esce davanti, stampato verso l\'alto, e si appoggia sopra il precedente.'});
-if(i===3)steps.push({t:T-.2,text:`La pagina ${ex.odds[0]} esce per ultima e finisce in cima.`});
+if(i===3)steps.push({t:T-.2,text:'La pagina 2 esce per ultima e finisce in cima.'});
 pick(tl,s,T,i,90); tl.set(s.pf,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-const top=bb(b.tags,`<span class="tag blue">In cima: pag. ${ex.odds[0]}</span>`); tl.init(top,{x:32,y:68,op:0});
-const bot=bb(b.tags,`<span class="tag sm">In fondo: pag. ${ex.odds[3]}</span>`); tl.init(bot,{x:30,y:93,op:0});
-steps.push({t:T,text:`Risultato: pagina ${ex.odds[0]} in cima, stampata verso l'alto, intestazione verso di te. Non mischiare i fogli!`});
-tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back'); tl.to(bot,'op',T+.5,T+.8,1,'lin');
+const top=bb(b.tags,'<span class="tag orange">In cima: pag. 2</span>'); tl.init(top,{x:32,y:68,op:0});
+steps.push({t:T,text:'Risultato: pagina 2 in cima, stampata verso l\'alto, intestazione verso di te. Non mischiare i fogli!'});
+tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back');
 return {steps,duration:T+2.6};
 }
 
@@ -515,8 +519,8 @@ return {steps,duration:T+2.6};
 function buildFlip(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
 const stack=el('o',b.sheets);
-// ultima dispari in basso (z=0) ... pagina 1 in cima (z maggiore)
-ex.odds.forEach((p,j)=>{const s=sheet(stack,{front:ex.odds[3-j],marks:j===0||j===3});s.style.transform=`translateZ(${j*3.5}px)`;s.pf.style.opacity=1;});
+// j=0 primo foglio uscito (in fondo) ... j=3 pagina 2 (in cima)
+ex.pr1.forEach((p,j)=>{const s=sheet(stack,{front:p,marks:j===0||j===3});s.style.transform=`translateZ(${j*3.5}px)`;s.pf.style.opacity=1;});
 tl.init(stack,{x:0,y:outY(0),z:OUTZ,rx:90,ry:180});
 const hand=bb(b.tags,'<span class="hand">✋</span>'); tl.init(hand,{x:88,y:98,op:0});
 const arr=bb(b.tags,`<svg width="70" height="130" viewBox="0 0 150 250" style="overflow:visible"><path d="M18 222 C 130 210, 130 40, 18 28" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round"/><path d="M40 10 L14 28 L40 46" fill="none" stroke="var(--blue)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
@@ -524,7 +528,7 @@ tl.init(arr,{x:56,y:42,op:0});
 const lab=bb(b.tags,'<span class="tag green">Bordo inferiore ↑</span>'); tl.init(lab,{x:33,y:76,op:0});
 const nr=bb(b.tags,'<span class="tag red">✕ Non ruotare a destra/sinistra</span>'); tl.init(nr,{x:50,y:12,op:0});
 const ok=bb(b.tags,'<span class="tag">Lato bianco verso di te</span>'); tl.init(ok,{x:44,y:16,op:0});
-const steps=[{t:0,text:`Fine della Passata 1: il mazzo è nel vassoio d'uscita con la pagina ${ex.odds[0]} in cima e l'intestazione verso di te.`}];
+const steps=[{t:0,text:'Fine della prima stampa: il mazzo è nel vassoio d\'uscita con la pagina 2 in cima e l\'intestazione verso di te.'}];
 steps.push({t:1.4,text:'Prendi tutto il mazzo e tienilo davanti a te: testo leggibile, intestazione in alto.'});
 tl.move(hand,1.5,2.2,{x:52,y:84,op:1});
 tl.move(stack,2.3,3.6,{y:-150,z:175,rx:0,ry:0});
@@ -545,31 +549,31 @@ tl.to(ok,'op',11.5,11.9,1,'lin'); tl.to(ok,'y',11.5,12,12,'back');
 return {steps,duration:13.6};
 }
 
-/* ---------- Scena Passata 2 ---------- */
-const sh0p=o=>o[0].p;
+/* ---------- Scena 2ª stampa (pagine dispari) ---------- */
 function buildP2(world,tl,o){
 const ex=example(o), b=baseWorld(world); tl.init(b.led,{op:0});
-const order=ex.odds.map((p,i)=>({p,back:ex.backs[i]})); // k=0: pagina 1 (più indietro), k=3: ultima dispari (davanti)
+// k=3 davanti = primo foglio uscito nella 1ª stampa, riceve per primo pr2[0]
+const order=[0,1,2,3].map(k=>({p:ex.pr1[3-k],back:ex.pr2[3-k]}));
 const sh=order.map((x,k)=>{const s=sheet(b.sheets,{front:x.p,back:x.back}); s.pf.style.opacity=1;
 tl.init(s,{x:0,y:trayY(k)-260,z:trayZ(k),rx:-180+LEAN,op:0}); if(s.pb)tl.init(s.pb,{op:0});
 tl.to(s,'y',.2+k*.1,1.1+k*.1,trayY(k),'out'); tl.to(s,'op',.2+k*.1,.55+k*.1,1,'lin');
 return {s,...x};});
-const tag=bb(b.tags,`<span class="tag blue">Pag. ${order[3].p} (davanti): presa per prima</span>`); tl.init(tag,{x:46,y:20,op:0});
+const tag=bb(b.tags,'<span class="tag blue">Il foglio davanti è il primo</span>'); tl.init(tag,{x:46,y:20,op:0});
 sh.forEach(x=>x.tag=null); sh[3].tag=tag;
 const hint=bb(b.tags,'<span class="tag">Lato bianco verso di te</span>'); tl.init(hint,{x:34,y:34,op:0});
 tl.to(hint,'op',1.3,1.6,1,'lin');
 const steps=[{t:0,text:'Il mazzo è nel vassoio posteriore: lato bianco verso di te, lato già stampato verso il muro.'}];
-steps.push({t:2.3,text:`Il foglio della pagina ${sh[3].p}, quello davanti, viene preso per primo.`});
+steps.push({t:2.3,text:`Ora le pagine dispari. Il foglio davanti viene preso per primo e riceve la pagina ${sh[3].back}.`});
 tl.to(tag,'op',2.3,2.6,1,'lin'); tl.pulse(tag,2.7); tl.to(hint,'op',2.3,2.6,0,'lin');
 let T=3.6;
 sh.slice().reverse().forEach((x,i)=>{
-if(i===0)steps.push({t:T-.2,text:x.back==='blank'?`Sul retro della pagina ${x.p} va la pagina bianca aggiunta: così tutto resta allineato.`:`Sul retro della pagina ${x.p} viene stampata la pagina ${x.back}.`});
-if(i===1)steps.push({t:T-.2,text:`Poi la ${x.back} dietro la ${x.p}, e così via: ogni pagina pari trova il suo foglio.`});
+if(i===0)steps.push({t:T-.2,text:`La pagina ${x.back} va sul retro di ${nm(x.p)}.`});
+if(i===1)steps.push({t:T-.2,text:`Poi la ${x.back} dietro la ${x.p}, e così via fino alla pagina 1, che esce per ultima.`});
 if(x.tag)tl.to(x.tag,'op',T,T+.3,0,'lin');
 pick(tl,x.s,T,i,-90); if(x.s.pb)tl.set(x.s.pb,'op',T+.76,1); ledBlink(tl,b.led,T); T+=1.95;
 });
-const top=bb(b.tags,'<span class="tag green">✓ In cima: foglio 1–2</span>'); tl.init(top,{x:32,y:68,op:0});
-steps.push({t:T,text:'Fatto! Ogni foglio ha la dispari davanti e la pari dietro. In cima c\'è il foglio 1–2.'});
+const top=bb(b.tags,'<span class="tag green">✓ Pagina 1 in cima: pronto!</span>'); tl.init(top,{x:32,y:68,op:0});
+steps.push({t:T,text:'Fatto! La pagina 1 è in cima, rivolta verso l\'alto, e sotto ci sono tutti gli altri fogli in ordine: puoi spillare subito.'});
 tl.to(top,'op',T+.2,T+.5,1,'lin'); tl.to(top,'y',T+.2,T+.7,64,'back');
 return {steps,duration:T+2.6};
 }
@@ -582,7 +586,7 @@ function setExample(even){if(exEven===even)return;exEven=even;for(const k in pla
 setExample(false);
 
 const S={bytes:null,src:null,n:0,name:'documento',mode:'all',ready:false,urls:{},blobs:{},range:null,screen:0,done:[false,false,false,false]};
-const NEXT=['Avanti: stampa il fronte','Fatto, ho stampato','Fatto, l\'ho reinserito','Ho stampato il retro'];
+const NEXT=['Avanti: prima stampa','Fatto, ho stampato','Fatto, l\'ho reinserito','Ho finito la seconda stampa'];
 function go(i){
 if(i===S.screen)return; const dir=i>S.screen?'in-r':'in-l';
 document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('show','in-r','in-l');});
@@ -664,16 +668,17 @@ if(!validate()){S.ready=false;updNav();return;}
 $('busy').classList.add('show');$('sum').style.opacity=.4;
 try{
 const [a,b]=getRange();const pages=[];for(let p=a;p<=b;p++)pages.push(p);
-const N=pages.length, fronts=pages.filter((_,i)=>i%2===0), backs=pages.filter((_,i)=>i%2===1), blank=N%2===1;
+const N=pages.length, odds=pages.filter((_,i)=>i%2===0), evens=pages.filter((_,i)=>i%2===1), blank=N%2===1;
 const {PDFDocument}=PDFLib;
-const d1=await PDFDocument.create();(await d1.copyPages(S.src,fronts.map(p=>p-1))).forEach(p=>d1.addPage(p));
-const d2=await PDFDocument.create();
-if(backs.length)(await d2.copyPages(S.src,backs.map(p=>p-1))).forEach(p=>d2.addPage(p));
-if(blank){const lp=S.src.getPage(pages[N-1]-1);let {width,height}=lp.getSize();const r=((lp.getRotation().angle%360)+360)%360;if(r===90||r===270)[width,height]=[height,width];d2.addPage([width,height]);}
+// 1ª stampa: pagine pari (+ pagina bianca in fondo se servono); 2ª stampa: pagine dispari
+const d1=await PDFDocument.create();
+if(evens.length)(await d1.copyPages(S.src,evens.map(p=>p-1))).forEach(p=>d1.addPage(p));
+if(blank){const lp=S.src.getPage(pages[N-1]-1);let {width,height}=lp.getSize();const r=((lp.getRotation().angle%360)+360)%360;if(r===90||r===270)[width,height]=[height,width];d1.addPage([width,height]);}
+const d2=await PDFDocument.create();(await d2.copyPages(S.src,odds.map(p=>p-1))).forEach(p=>d2.addPage(p));
 const suf=(a===1&&b===S.n)?'':`_p${a}-${b}`;
-out('p1',await d1.save(),`${S.name}${suf}_1_Fronte.pdf`);
-out('p2',await d2.save(),`${S.name}${suf}_2_Retro.pdf`);
-S.range=[a,b]; S.ready=true; summary({a,b,N,fronts,backs,blank}); setExample(N%2===0);
+out('p1',await d1.save(),`${S.name}${suf}_1_Pari.pdf`);
+out('p2',await d2.save(),`${S.name}${suf}_2_Dispari.pdf`);
+S.range=[a,b]; S.ready=true; summary({a,b,N,odds,evens,blank}); setExample(N%2===0);
 }catch(err){console.error(err);S.ready=false;showErr('Errore durante l\'elaborazione: '+(err&&err.message?err.message:err));}
 finally{$('busy').classList.remove('show');$('sum').style.opacity=1;updNav();markChips();}
 }
@@ -689,21 +694,22 @@ sh.style.display=can?'':'none';sh.classList.toggle('dis',!can);$(k+'row').style.
 try{await navigator.share({files:[new File([o.blob],o.name,{type:'application/pdf'})],title:o.name});}catch(e){}});
 function list(a){if(!a.length)return '—';return a.length<=6?a.join(', '):`${a.slice(0,3).join(', ')} … ${a.slice(-2).join(', ')}`;}
 function summary(r){
-const sheets=Math.ceil(r.N/2),p2n=r.backs.length+(r.blank?1:0);
+const sheets=Math.ceil(r.N/2),p1n=r.evens.length+(r.blank?1:0);
 $('stSheets').textContent=sheets;$('stPages').textContent=r.N;
-$('slP1').textContent=`${r.fronts.length} pag. · ${list(r.fronts)}`;
-$('slP2').textContent=`${p2n} pag. · ${list(r.backs)+(r.blank?', bianca':'')}`;
+$('slP1').textContent=`${p1n} pag. · ${list(r.evens)+(r.blank?(r.evens.length?', ':'')+'bianca':'')}`;
+$('slP2').textContent=`${r.odds.length} pag. · ${list(r.odds)}`;
 const bn=$('blankNote');
-if(r.blank&&r.N>1){bn.textContent=`Le pagine sono dispari: il retro finisce con una pagina bianca, che va dietro l'ultimo foglio (pagina ${r.b}). Così tutto resta allineato.`;bn.classList.add('show');}
+if(r.blank&&r.N>1){bn.textContent=`Le pagine sono dispari: la prima stampa finisce con una pagina bianca, che andrà dietro l'ultima pagina (${r.b}). Così tutto resta allineato.`;bn.classList.add('show');}
 else bn.classList.remove('show');
 $('p1sheets').textContent=`${sheets} ${sheets===1?'foglio':'fogli'}`;
-$('p1pages').textContent=`${r.fronts.length} pag.`;
-$('p2pages').textContent=`${p2n} pag.`;
-$('p1lead').textContent=`Ti servono ${sheets} ${sheets===1?'foglio':'fogli'} di carta. Caricali e stampa il primo PDF.`;
-const pn=$('p2note');
-if(r.N===1){pn.textContent='Hai una sola pagina: il retro non serve.';pn.classList.add('show');['p2open','p2dl','p2share'].forEach(i=>$(i).classList.add('dis'));}
-else if(r.blank){pn.textContent='L\'ultima pagina di questo PDF è bianca: è voluto, va dietro l\'ultimo foglio.';pn.classList.add('show');}
-else pn.classList.remove('show');
+$('p1pages').textContent=`${p1n} pag.`;
+$('p2pages').textContent=`${r.odds.length} pag.`;
+let lead=`Ti servono ${sheets} ${sheets===1?'foglio':'fogli'} di carta. Caricali e stampa il primo PDF.`;
+if(r.N===1)lead='Hai una sola pagina: salta questo passo e il capovolgimento, stampa direttamente il secondo PDF.';
+else if(r.blank)lead+=' L\'ultima pagina del PDF è bianca: è voluto.';
+$('p1lead').textContent=lead;
+['p1open','p1dl','p1share'].forEach(i=>$(i).classList.toggle('dis',r.N===1));
+$('p2note').classList.remove('show');
 const more=r.b<S.n&&S.mode==='range', dn=$('doneNext');
 dn.textContent=more?`Hai stampato le pagine ${r.a}–${r.b} di ${S.n}. Tocca "Blocco successivo" per continuare.`:'';dn.classList.toggle('show',more);
 }
